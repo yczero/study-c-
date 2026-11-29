@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+<style>
+text{font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-size:13px;fill:#1f1f1f}
+.s{font-size:11px}.b{font-weight:bold}.w{fill:#fff}.m{fill:#666}
+.note{fill:#c2410c;font-size:12px;font-weight:bold}
+.win{fill:#fff;stroke:#8a8a8a}.bar{fill:#f3f3f3;stroke:#8a8a8a}
+.ctrl{fill:#fff;stroke:#7a7a7a}.btn{fill:#e9e9e9;stroke:#adadad}
+.sel{fill:#cce4f7}.hl{fill:#0078d4}.line{stroke:#c2410c;stroke-width:1.5;fill:none}
+.dash{stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.num{fill:#c2410c}
+</style>
+<rect width="760" height="310" fill="#fafafa"/>
+<text x="20" y="28" class="b">자주 쓰는 기본 컨트롤 (2부 5~6장)</text>
+<text x="30" y="75" class="">이름:</text>
+<text x="30" y="120" class="b">Label</text><text x="30" y="137" class="s m">Text, AutoSize</text>
+<rect x="200" y="56" width="96" height="30" rx="2" class="btn"/><text x="248.0" y="75.5" text-anchor="middle">확인</text>
+<text x="200" y="120" class="b">Button</text><text x="200" y="137" class="s m">Text, Click 이벤트</text>
+<rect x="360" y="58" width="160" height="26" class="ctrl"/><text x="366" y="75.5" class="">홍길동</text>
+<line x1="413" y1="63" x2="413" y2="79" stroke="#000"/>
+<text x="360" y="120" class="b">TextBox</text><text x="360" y="137" class="s m">Text, TextChanged</text>
+<rect x="560" y="40" width="170" height="26" class="ctrl"/><text x="566" y="57.5" class="s m">이메일을 입력하세요</text>
+<rect x="560" y="74" width="170" height="26" class="ctrl"/><text x="566" y="91.5" class="">● ● ● ● ● ●</text>
+<text x="560" y="120" class="b">TextBox 응용</text><text x="560" y="137" class="s m">PlaceholderText, PasswordChar</text>
+<rect x="30" y="170" width="200" height="80" class="ctrl"/><rect x="214" y="171" width="15" height="78" fill="#f0f0f0"/><rect x="216" y="176" width="11" height="28" fill="#c2c2c2"/>
+<text x="38" y="190" class="s">첫째 줄</text>
+<text x="38" y="210" class="s">둘째 줄</text>
+<text x="38" y="230" class="s">셋째 줄</text>
+<text x="30" y="275" class="b">TextBox (여러 줄)</text><text x="30" y="292" class="s m">Multiline = True, ScrollBars</text>
+<rect x="280" y="185" width="15" height="15" fill="#0078d4" stroke="#555"/>
+<path d="M283 193 l3 4 l6 -8" stroke="#fff" stroke-width="2" fill="none"/>
+<text x="302" y="197" class="">약관 동의</text>
+<rect x="280" y="215" width="15" height="15" fill="#fff" stroke="#555"/>
+<text x="302" y="227" class="">광고 수신</text>
+<text x="280" y="275" class="b">CheckBox</text><text x="280" y="292" class="s m">Checked, CheckedChanged</text>
+<rect x="460" y="170" width="160" height="80" fill="none" stroke="#b5b5b5"/><rect x="470" y="162" width="36" height="14" fill="#fafafa"/>
+<text x="474" y="174" class="s">성별</text>
+<circle cx="485" cy="198" r="7.5" fill="#fff" stroke="#555"/>
+<circle cx="485" cy="198" r="4" fill="#0078d4"/>
+<text x="500" y="203" class="">남</text>
+<circle cx="485" cy="226" r="7.5" fill="#fff" stroke="#555"/>
+<text x="500" y="231" class="">여</text>
+<text x="460" y="275" class="b">RadioButton (GroupBox 안)</text><text x="460" y="292" class="s m">Checked — 같은 묶음에서 하나만</text>
+</svg>

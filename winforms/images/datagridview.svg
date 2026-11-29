@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250">
+<style>
+text{font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-size:13px;fill:#1f1f1f}
+.s{font-size:11px}.b{font-weight:bold}.w{fill:#fff}.m{fill:#666}
+.note{fill:#c2410c;font-size:12px;font-weight:bold}
+.win{fill:#fff;stroke:#8a8a8a}.bar{fill:#f3f3f3;stroke:#8a8a8a}
+.ctrl{fill:#fff;stroke:#7a7a7a}.btn{fill:#e9e9e9;stroke:#adadad}
+.sel{fill:#cce4f7}.hl{fill:#0078d4}.line{stroke:#c2410c;stroke-width:1.5;fill:none}
+.dash{stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.num{fill:#c2410c}
+</style>
+<rect width="780" height="250" fill="#fafafa"/>
+<rect x="30" y="50" width="488" height="130" fill="#fff" stroke="#888"/>
+<rect x="30" y="50" width="488" height="26" fill="#f0f0f0"/>
+<rect x="30" y="50" width="28" height="130" fill="#f0f0f0"/>
+<rect x="58" y="76" width="460" height="26" class="hl"/>
+<line x1="30" y1="50" x2="30" y2="180" stroke="#ccc"/>
+<text x="38" y="68" class="b s"></text>
+<line x1="58" y1="50" x2="58" y2="180" stroke="#ccc"/>
+<text x="66" y="68" class="b s">이름</text>
+<line x1="168" y1="50" x2="168" y2="180" stroke="#ccc"/>
+<text x="176" y="68" class="b s">전화번호</text>
+<line x1="318" y1="50" x2="318" y2="180" stroke="#ccc"/>
+<text x="326" y="68" class="b s">이메일</text>
+<line x1="30" y1="50" x2="518" y2="50" stroke="#ccc"/>
+<line x1="30" y1="76" x2="518" y2="76" stroke="#ccc"/>
+<line x1="30" y1="102" x2="518" y2="102" stroke="#ccc"/>
+<line x1="30" y1="128" x2="518" y2="128" stroke="#ccc"/>
+<line x1="30" y1="154" x2="518" y2="154" stroke="#ccc"/>
+<text x="38" y="94" class="s">▶</text>
+<text x="66" y="94" class="s w">김민수</text>
+<text x="176" y="94" class="s w">010-1234-5678</text>
+<text x="326" y="94" class="s w">minsu@mail.com</text>
+<text x="38" y="120" class="s"></text>
+<text x="66" y="120" class="s">이서연</text>
+<text x="176" y="120" class="s">010-2222-3333</text>
+<text x="326" y="120" class="s">seoyeon@mail.com</text>
+<text x="38" y="146" class="s"></text>
+<text x="66" y="146" class="s">박지훈</text>
+<text x="176" y="146" class="s">010-9876-5432</text>
+<text x="326" y="146" class="s">jihoon@mail.com</text>
+<text x="38" y="172" class="s">*</text>
+<text x="66" y="172" class="s"></text>
+<text x="176" y="172" class="s"></text>
+<text x="326" y="172" class="s"></text>
+<rect x="318" y="102" width="200" height="26" fill="none" stroke="#c2410c" stroke-width="2"/>
+<line x1="498" y1="63" x2="542" y2="46" class="dash"/><text x="548" y="50" class="note">열 머리글</text><text x="548" y="66" class="s m">Columns[...].HeaderText</text>
+<line x1="498" y1="89" x2="542" y2="96" class="dash"/><text x="548" y="100" class="note">선택된 행</text><text x="548" y="116" class="s m">SelectionMode = FullRowSelect</text>
+<line x1="518" y1="115" x2="542" y2="146" class="dash"/><text x="548" y="150" class="note">셀</text><text x="548" y="166" class="s m">Rows[1].Cells[2].Value</text>
+<line x1="130" y1="167" x2="542" y2="196" class="dash"/><text x="548" y="200" class="note">새 행 (*)</text><text x="548" y="216" class="s m">AllowUserToAddRows</text>
+<line x1="44" y1="180" x2="44" y2="210" class="dash"/>
+<text x="30" y="226" class="note">행 머리글 — RowHeadersVisible  (▶ = 현재 행 CurrentRow)</text>
+<text x="30" y="30" class="b">DataGridView (4부 14장)</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+<style>
+text{font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-size:13px;fill:#1f1f1f}
+.s{font-size:11px}.b{font-weight:bold}.w{fill:#fff}.m{fill:#666}
+.note{fill:#c2410c;font-size:12px;font-weight:bold}
+.win{fill:#fff;stroke:#8a8a8a}.bar{fill:#f3f3f3;stroke:#8a8a8a}
+.ctrl{fill:#fff;stroke:#7a7a7a}.btn{fill:#e9e9e9;stroke:#adadad}
+.sel{fill:#cce4f7}.hl{fill:#0078d4}.line{stroke:#c2410c;stroke-width:1.5;fill:none}
+.dash{stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.num{fill:#c2410c}
+</style>
+<rect width="900" height="520" fill="#fafafa"/>
+<rect x="0" y="0" width="900" height="32" fill="#68217a"/>
+<text x="14" y="21" class="w b">Visual Studio — MyApp</text>
+<rect x="0" y="32" width="900" height="26" fill="#eeeef2"/>
+<text x="14" y="50" class="s">파일</text>
+<text x="72" y="50" class="s">편집</text>
+<text x="130" y="50" class="s">보기</text>
+<text x="188" y="50" class="s">프로젝트</text>
+<text x="246" y="50" class="s">빌드</text>
+<text x="304" y="50" class="s">디버그</text>
+<text x="362" y="50" class="s">도구</text>
+<text x="420" y="50" class="s">창</text>
+<text x="478" y="50" class="s">도움말</text>
+<rect x="640" y="36" width="96" height="18" fill="#fff" stroke="#bbb"/>
+<text x="650" y="49" class="s">▶  MyApp (F5)</text>
+<rect x="10" y="68" width="180" height="440" class="win"/><rect x="10" y="68" width="180" height="24" fill="#e1e1ea"/>
+<text x="20" y="85" class="b">도구 상자</text>
+<text x="20" y="112" class="s b">▾ 공용 컨트롤</text>
+<rect x="12" y="121" width="176" height="21" class="sel"/>
+<text x="20" y="136" class="s">   Button</text>
+<text x="20" y="160" class="s">   CheckBox</text>
+<text x="20" y="184" class="s">   ComboBox</text>
+<text x="20" y="208" class="s">   DateTimePicker</text>
+<text x="20" y="232" class="s">   Label</text>
+<text x="20" y="256" class="s">   ListBox</text>
+<text x="20" y="280" class="s">   NumericUpDown</text>
+<text x="20" y="304" class="s">   PictureBox</text>
+<text x="20" y="328" class="s">   RadioButton</text>
+<text x="20" y="352" class="s">   TextBox</text>
+<text x="20" y="376" class="s b">▸ 컨테이너</text>
+<text x="20" y="400" class="s b">▸ 메뉴 및 도구 모음</text>
+<text x="20" y="424" class="s b">▸ 데이터</text>
+<text x="20" y="448" class="s b">▸ 대화 상자</text>
+<circle cx="178" cy="80" r="11" class="num"/><text x="178" y="84.5" text-anchor="middle" class="w b">1</text>
+<rect x="200" y="68" width="440" height="440" fill="#fff" stroke="#8a8a8a"/>
+<rect x="200" y="68" width="150" height="24" fill="#68217a"/>
+<text x="210" y="85" class="w s">Form1.cs [디자인]</text>
+<rect x="201" y="92" width="438" height="415" fill="#f0f0f0"/>
+<rect x="235" y="125" width="360" height="230" class="win"/><rect x="235" y="125" width="360" height="30" class="bar"/><rect x="243" y="134.0" width="12" height="12" fill="#5b8dd6"/><text x="263" y="144.5">Form1</text><text x="517" y="144.5" class="m">—</text><rect x="543" y="135.0" width="10" height="10" fill="none" stroke="#666"/><text x="573" y="144.5" class="m">✕</text>
+<text x="258" y="196" class="">이름</text>
+<rect x="296" y="180" width="170" height="24" class="ctrl"/><text x="302" y="196.5" class=""></text>
+<rect x="480" y="179" width="80" height="26" rx="2" class="btn"/><text x="520.0" y="196.5" text-anchor="middle">확인</text>
+<rect x="477" y="176" width="86" height="32" class="dash"/>
+<rect x="474" y="173" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="517" y="173" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="560" y="173" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="474" y="189" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="560" y="189" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="474" y="205" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="517" y="205" width="6" height="6" fill="#fff" stroke="#333"/>
+<rect x="560" y="205" width="6" height="6" fill="#fff" stroke="#333"/>
+<text x="258" y="240" class="s m">도구 상자에서 컨트롤을 끌어다 놓는다.</text>
+<text x="258" y="258" class="s m">더블클릭하면 기본 이벤트 코드로 이동한다.</text>
+<circle cx="628" cy="104" r="11" class="num"/><text x="628" y="108.5" text-anchor="middle" class="w b">2</text>
+<rect x="650" y="68" width="240" height="180" class="win"/><rect x="650" y="68" width="240" height="24" fill="#e1e1ea"/>
+<text x="660" y="85" class="b">솔루션 탐색기</text>
+<text x="662" y="112" class="s">솔루션 'MyApp' (1개 프로젝트)</text>
+<text x="662" y="132" class="s">▾ MyApp</text>
+<text x="662" y="152" class="s">   ▸ 종속성</text>
+<text x="662" y="172" class="s">   ▾ Form1.cs</text>
+<text x="662" y="192" class="s">        Form1.Designer.cs</text>
+<text x="662" y="212" class="s">        Form1.resx</text>
+<text x="662" y="232" class="s">      Program.cs</text>
+<circle cx="878" cy="80" r="11" class="num"/><text x="878" y="84.5" text-anchor="middle" class="w b">3</text>
+<rect x="650" y="258" width="240" height="250" class="win"/><rect x="650" y="258" width="240" height="24" fill="#e1e1ea"/>
+<text x="660" y="275" class="b">속성</text>
+<text x="660" y="298" class="s">btnOk  System.Windows.Forms.Button</text>
+<rect x="660" y="305" width="22" height="18" class="sel" stroke="#0078d4"/><text x="664" y="318" class="s">▤</text>
+<rect x="686" y="305" width="22" height="18" class="ctrl"/><path d="M698 308 l-6 8 h5 l-3 6 l8 -9 h-5 l3 -5 z" fill="#c9a000"/>
+<text x="716" y="318" class="s m">← 속성 / 이벤트 전환</text>
+<line x1="651" y1="348" x2="889" y2="348" stroke="#e5e5e5"/>
+<text x="660" y="343" class="s">(Name)</text>
+<text x="768" y="343" class="s">btnOk</text>
+<line x1="651" y1="366" x2="889" y2="366" stroke="#e5e5e5"/>
+<text x="660" y="361" class="s">BackColor</text>
+<text x="768" y="361" class="s">Control</text>
+<line x1="651" y1="384" x2="889" y2="384" stroke="#e5e5e5"/>
+<text x="660" y="379" class="s">Enabled</text>
+<text x="768" y="379" class="s">True</text>
+<line x1="651" y1="402" x2="889" y2="402" stroke="#e5e5e5"/>
+<text x="660" y="397" class="s">Font</text>
+<text x="768" y="397" class="s">맑은 고딕, 9pt</text>
+<line x1="651" y1="420" x2="889" y2="420" stroke="#e5e5e5"/>
+<text x="660" y="415" class="s">Location</text>
+<text x="768" y="415" class="s">245, 54</text>
+<line x1="651" y1="438" x2="889" y2="438" stroke="#e5e5e5"/>
+<text x="660" y="433" class="s">Size</text>
+<text x="768" y="433" class="s">80, 26</text>
+<line x1="651" y1="456" x2="889" y2="456" stroke="#e5e5e5"/>
+<text x="660" y="451" class="s">TabIndex</text>
+<text x="768" y="451" class="s">1</text>
+<rect x="651" y="456" width="238" height="18" class="sel"/>
+<line x1="651" y1="474" x2="889" y2="474" stroke="#e5e5e5"/>
+<text x="660" y="469" class="s">Text</text>
+<text x="768" y="469" class="s">확인</text>
+<line x1="651" y1="492" x2="889" y2="492" stroke="#e5e5e5"/>
+<text x="660" y="487" class="s">Visible</text>
+<text x="768" y="487" class="s">True</text>
+<line x1="762" y1="330" x2="762" y2="492" stroke="#e5e5e5"/>
+<rect x="651" y="494" width="238" height="13" fill="#f3f3f3"/>
+<text x="658" y="504" class="s m">Text: 컨트롤에 표시되는 글자</text>
+<circle cx="878" cy="270" r="11" class="num"/><text x="878" y="274.5" text-anchor="middle" class="w b">4</text>
+</svg>
