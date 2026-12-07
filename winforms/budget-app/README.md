@@ -8,6 +8,8 @@
 
 ## 1. 완성된 화면
 
+(스크린샷의 금액은 화면 설명용으로 넣어 본 값입니다. 실제 앱은 빈 상태로 시작합니다.)
+
 | 라이트 테마 | 다크 테마 |
 | --- | --- |
 | ![라이트 테마](images/budget-light.png) | ![다크 테마](images/budget-dark.png) |
@@ -19,7 +21,7 @@
 - 분류별 지출 도넛, 일별 지출 막대 (가장 많이 쓴 날은 빨간 막대)
 - 표에서 오른쪽 클릭 → 삭제 (또는 Delete 키), 삭제 전 확인 창
 - 금액 0으로 추가하면 빨간 ❗ 아이콘으로 안내 (ErrorProvider)
-- 처음 실행하면 이번 달 샘플 데이터가 들어 있음, 데이터는 `%AppData%\BudgetApp\data.json`
+- 처음 실행하면 빈 가계부에서 시작, 데이터는 `%AppData%\BudgetApp\data.json`
 
 ## 2. 날씨 앱과 비교: 이번에 새로 나온 것
 
@@ -41,13 +43,13 @@ BudgetApp/
 ├─ MainForm.cs       화면 전체: 배치, 입력, 표, 우클릭 메뉴, 테마
 ├─ Models.cs         Entry(가계부 한 줄) record, 분류 목록
 ├─ Ledger.cs         계산 전용: 월별 목록, 합계, 분류별, 일별 (LINQ)
-├─ Store.cs          data.json 저장/불러오기, 샘플 데이터
+├─ Store.cs          data.json 저장/불러오기
 ├─ Theme.cs          라이트/다크 색 + 차트 팔레트 + 둥근 사각형
 ├─ SummaryCard.cs    요약 카드 (직접 그림)
 ├─ DonutChart.cs     분류별 도넛 (직접 그림)
 └─ BarChart.cs       일별 막대 (직접 그림)
 BudgetApp.Tests/
-└─ LedgerTests.cs    합계·분류·일별 계산, 저장/불러오기, 깨진 파일 (8개)
+└─ LedgerTests.cs    합계·분류·일별 계산, 저장/불러오기, 깨진 파일 (7개)
 ```
 
 ```mermaid
@@ -388,7 +390,7 @@ public void ByCategory_ExpensesOnlyDesc()
 
 | 상황 | 처리 |
 | --- | --- |
-| 파일 없음 (첫 실행) | `null` 반환 → 샘플 데이터로 시작 |
+| 파일 없음 (첫 실행) | `null` 반환 → 빈 가계부로 시작 |
 | 파일이 깨짐 | 원본을 `data.json.bak`으로 복사해 두고 빈 목록으로 시작 (다음 저장이 덮어써도 원본은 남음) |
 | 저장 실패 | MessageBox로 알림 (조용히 사라지지 않게) |
 
@@ -404,10 +406,10 @@ Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,  // 한글을 월 대신 
 ```powershell
 cd winforms/budget-app
 dotnet run --project BudgetApp   # 앱 실행
-dotnet test                      # 테스트 8개
+dotnet test                      # 테스트 7개
 ```
 
-- 샘플 데이터를 지우고 처음부터 쓰려면 `%AppData%\BudgetApp\data.json` 파일을 지우세요. (지우면 다시 샘플로 시작)
+- 입력한 내역을 전부 지우고 처음부터 쓰려면 `%AppData%\BudgetApp\data.json` 파일을 지우세요.
 
 ## 12. 다음 연습 과제
 

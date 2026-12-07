@@ -60,7 +60,7 @@ public class MainForm : Form
 
         var today = DateOnly.FromDateTime(DateTime.Today);
         _month = new DateOnly(today.Year, today.Month, 1);
-        _all = Store.Load(Store.DefaultPath) ?? FirstRun(today);
+        _all = Store.Load(Store.DefaultPath) ?? [];   // 첫 실행이면 빈 가계부
 
         BuildLayout();
         SetupGrid();
@@ -68,13 +68,6 @@ public class MainForm : Form
         FillCategories();
         ApplyTheme();
         RefreshView();
-    }
-
-    List<Entry> FirstRun(DateOnly today)
-    {
-        var sample = Store.Sample(today);
-        TrySave(sample);
-        return sample;
     }
 
     void BuildLayout()

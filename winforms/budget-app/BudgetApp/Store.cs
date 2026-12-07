@@ -17,7 +17,7 @@ public static class Store
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // 한글 그대로 저장
     };
 
-    // 파일 없음 → null (첫 실행), 깨짐 → .bak로 보존하고 빈 목록
+    // 파일 없음 → null (첫 실행 = 빈 가계부), 깨짐 → .bak로 보존하고 빈 목록
     public static List<Entry>? Load(string path)
     {
         if (!File.Exists(path)) return null;
@@ -38,26 +38,4 @@ public static class Store
         File.WriteAllText(path, JsonSerializer.Serialize(entries, Options));
     }
 
-    // 첫 실행용 이번 달 샘플 (오늘까지만)
-    public static List<Entry> Sample(DateOnly today)
-    {
-        (int Day, EntryKind Kind, string Cat, decimal Amt, string Memo)[] rows =
-        [
-            (1, EntryKind.Income, "월급", 2_800_000, "12월 월급"),
-            (1, EntryKind.Expense, "주거", 550_000, "월세"),
-            (2, EntryKind.Expense, "통신", 55_000, "휴대폰 요금"),
-            (3, EntryKind.Expense, "식비", 9_500, "점심 김치찌개"),
-            (3, EntryKind.Expense, "카페", 4_800, "아메리카노"),
-            (5, EntryKind.Expense, "교통", 60_000, "교통카드 충전"),
-            (8, EntryKind.Expense, "쇼핑", 39_000, "겨울 장갑"),
-            (12, EntryKind.Expense, "문화", 15_000, "영화"),
-            (15, EntryKind.Income, "부수입", 120_000, "중고 판매"),
-            (18, EntryKind.Expense, "식비", 32_000, "친구랑 저녁"),
-            (22, EntryKind.Expense, "카페", 6_200, "라떼"),
-            (25, EntryKind.Expense, "식비", 48_000, "장보기"),
-        ];
-        return rows.Where(r => r.Day <= today.Day)
-                   .Select(r => new Entry(new DateOnly(today.Year, today.Month, r.Day), r.Kind, r.Cat, r.Amt, r.Memo))
-                   .ToList();
-    }
 }

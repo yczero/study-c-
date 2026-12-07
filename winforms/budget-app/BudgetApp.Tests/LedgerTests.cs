@@ -79,12 +79,4 @@ public class LedgerTests
         finally { File.Delete(path); File.Delete(path + ".bak"); }
     }
 
-    [Fact]
-    public void Sample_AllInMonth()
-    {
-        var s = Store.Sample(new DateOnly(2026, 12, 7));
-        Assert.NotEmpty(s);
-        Assert.All(s, e => Assert.Equal((2026, 12), (e.Date.Year, e.Date.Month)));
-        Assert.All(s, e => Assert.True(e.Date.Day <= 7)); // 미래 날짜 없음
-    }
 }
