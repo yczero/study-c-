@@ -13,7 +13,7 @@
 
 | 라이트 테마 | 다크 테마 |
 | --- | --- |
-| ![라이트 테마](images/budget-light.png) | ![다크 테마](images/budget-dark.png) |
+| ![라이트 테마](images/budget-empty-light.png) | ![다크 테마](images/budget-empty-dark.png) |
 
 **할 수 있는 것**
 
