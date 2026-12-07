@@ -22,6 +22,7 @@ C# 기초(1~2부)를 끝낸 뒤, 윈도우 화면 프로그램을 만드는 **Wi
 ## 실전 프로젝트
 
 - [날씨 앱 (WeatherApp)](weather-app/README.md): 인터넷 날씨 API + 직접 그린 카드 + 다크 모드. 코드와 해설 노트, 컨트롤 사전
+- [가계부 대시보드 (BudgetApp)](budget-app/README.md): 입력 컨트롤, DataGridView 데이터 바인딩, 우클릭 메뉴, 도넛·막대 차트 직접 그리기
 
 ## 공부 순서 추천
 

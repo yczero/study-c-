@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BudgetApp", "BudgetApp\BudgetApp.csproj", "{11D3AB57-4B21-4049-BD6E-DFBC3A7336B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BudgetApp.Tests", "BudgetApp.Tests\BudgetApp.Tests.csproj", "{ED8A9F2F-B25E-4B1A-9DF2-270B0FB09B8F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11D3AB57-4B21-4049-BD6E-DFBC3A7336B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11D3AB57-4B21-4049-BD6E-DFBC3A7336B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11D3AB57-4B21-4049-BD6E-DFBC3A7336B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11D3AB57-4B21-4049-BD6E-DFBC3A7336B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED8A9F2F-B25E-4B1A-9DF2-270B0FB09B8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED8A9F2F-B25E-4B1A-9DF2-270B0FB09B8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED8A9F2F-B25E-4B1A-9DF2-270B0FB09B8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED8A9F2F-B25E-4B1A-9DF2-270B0FB09B8F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
