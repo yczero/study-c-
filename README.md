@@ -22,6 +22,7 @@ C# 1~2부를 끝냈으면 윈도우 화면 프로그램 만들기로 넘어간�
 - [WinForms 공부 정리](winforms/README.md): 시작하기, 기본 컨트롤, 화면 구성, 데이터 다루기 (1~17장)
 - [실전: 날씨 앱](winforms/weather-app/README.md): 직접 만든 WinForms 날씨 앱 코드와 해설
 - [실전: 가계부 대시보드](winforms/budget-app/README.md): DataGridView, 입력 컨트롤, 차트 직접 그리기
+- [WinForms 예제 모음](winforms/study-examples/README.md): Visual Studio 디자이너로 열어 공부하는 완성 예제 10개
 
 ## 공부 순서 추천
 

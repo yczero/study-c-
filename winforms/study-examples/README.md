@@ -1,0 +1,125 @@
+# WinForms 예제 모음 (공부용)
+
+[← WinForms 노트로](../README.md)
+
+완성된 예제 10개가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
+
+![예제 10개 실행 화면](images/screens.png)
+
+## 여는 법
+
+1. `WinFormsStudy.slnx`를 더블클릭해서 Visual Studio로 열어요.
+2. **F5**를 누르면 실행돼요. 메뉴 창의 버튼을 누르면 예제 창이 열려요.
+3. 솔루션 탐색기에서 `Examples/Ex01Hello.cs`를 **더블클릭하면 디자이너**(화면)가 열려요.
+   - 디자이너에서 **F7** → 코드 보기, 코드에서 **Shift+F7** → 디자이너로 돌아가기
+   - 컨트롤을 클릭하고 **F4** → 속성 창. 번개 아이콘(⚡)을 누르면 이벤트 목록이 나와요.
+4. `Ex01Hello.Designer.cs`는 디자이너가 만드는 코드예요. 읽어 보는 건 좋지만, 고칠 때는 디자이너에서 고쳐요.
+
+## 파일 구성
+
+```
+WinFormsStudy/
+├─ Program.cs          시작점 (Form1을 띄움)
+├─ Form1.cs            예제 메뉴 (버튼 목록)
+└─ Examples/
+   ├─ Ex01Hello.cs            ← 내가 쓰는 코드 (이벤트 처리)
+   ├─ Ex01Hello.Designer.cs   ← 디자이너가 만든 코드 (컨트롤 배치)
+   └─ ...
+```
+
+## 공부 순서 추천
+
+01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스)
+
+각 예제마다 **볼 것 → 디자이너에서 바꿔 볼 것 → 직접 해 보기** 순서로 해 보세요.
+
+---
+
+### 01 인사하기 — 버튼 · 라벨 · 텍스트박스
+
+- **볼 것**: `txtName_TextChanged`에서 글자가 있을 때만 버튼을 켜는 부분, 폼의 `AcceptButton`(Enter 키 = 인사하기)
+- **디자이너에서 바꿔 볼 것**: `lblResult`의 `Font`, `TextAlign`, `BorderStyle` / `txtName`의 `PlaceholderText`
+- **직접 해 보기**
+  - 이름이 10글자를 넘으면 `lblResult`에 "이름이 너무 길어요"라고 띄우기
+  - 인사할 때마다 횟수를 세서 "3번째 인사예요"처럼 붙이기
+
+### 02 계산기 — 버튼 여러 개를 이벤트 하나로
+
+- **볼 것**: 숫자 버튼 10개가 `Number_Click` 하나를 같이 쓰는 방법 (`sender`로 어떤 버튼인지 앎), `TableLayoutPanel`의 `RowSpan`/`ColumnSpan`
+- **디자이너에서 바꿔 볼 것**: `tlpKeys`의 열·행 크기(… 버튼 → Columns/Rows 편집), `btn0`의 `ColumnSpan`
+- **직접 해 보기**
+  - `.`(소수점) 버튼 추가하기 — 이미 `.`이 있으면 무시
+  - `←`(한 글자 지우기) 버튼 추가하기
+
+### 03 피자 주문 — 선택 컨트롤
+
+- **볼 것**: RadioButton은 같은 `GroupBox` 안에서 하나만 선택됨, `Option_Changed` 하나로 모든 옵션의 가격 다시 계산, `ListBox`에 객체를 넣으면 `ToString()`이 보임
+- **디자이너에서 바꿔 볼 것**: `cboDough`의 `Items`(… 버튼), `DropDownStyle`을 `DropDown`으로 바꿔 보고 차이 보기
+- **직접 해 보기**
+  - 토핑 "베이컨 +2,000" 추가하기 (디자이너에 CheckBox 추가 → 이벤트에 `Option_Changed` 연결 → 코드에 가격 추가)
+  - 3판 이상 주문하면 합계에서 10% 할인
+
+### 04 날짜 · 숫자 — D-day, BMI, 투명도
+
+- **볼 것**: `DateTimePicker.Value`로 날짜 빼기(`TimeSpan`), `NumericUpDown.Value`는 `decimal`, `ProgressBar`, `TrackBar`로 폼 `Opacity` 바꾸기
+- **디자이너에서 바꿔 볼 것**: `dtpTarget`의 `Format`(Long/Short/Custom), `nudHeight`의 `Minimum`/`Maximum`/`DecimalPlaces`
+- **직접 해 보기**
+  - D-day가 지났으면 "D+3"처럼 표시하기
+  - BMI 단계에 따라 `ProgressBar` 아래 라벨 색 바꾸기
+
+### 05 배치 — Dock, Anchor, 패널 비교
+
+- **볼 것**: 창 크기를 늘렸다 줄였다 하면서 탭마다 무엇이 따라 움직이는지 보기
+- **디자이너에서 바꿔 볼 것**: Dock 탭 패널의 `Dock` 값, Anchor 탭 버튼의 `Anchor`(속성 창에서 막대 클릭), FlowLayoutPanel의 `WrapContents`
+- **직접 해 보기**
+  - Dock 탭에 `Dock = Right` 패널 하나 더 넣기 (컨트롤 **추가 순서**에 따라 결과가 달라지는 것 확인 → 우클릭 "맨 앞으로/맨 뒤로")
+  - TableLayoutPanel 탭에 행 하나 더 추가하기
+
+### 06 미니 메모장 — 메뉴 · 대화상자
+
+- **볼 것**: `MenuStrip`과 단축키(`ShortcutKeys`), `OpenFileDialog`/`SaveFileDialog`/`FontDialog`, `FormClosing`에서 "저장할까요?" 묻고 `e.Cancel = true`로 닫기 취소
+- **디자이너에서 바꿔 볼 것**: 메뉴 항목 추가(메뉴 위의 "여기에 입력"), `StatusStrip`에 라벨 추가
+- **직접 해 보기**
+  - "편집 → 모두 선택(Ctrl+A)" 메뉴 추가 (`txtBody.SelectAll()`)
+  - 상태 표시줄에 현재 시간 표시하기
+
+### 07 여러 폼 — 창 사이 데이터 주고받기
+
+- **볼 것**: `ShowDialog()`는 대화상자가 닫힐 때까지 기다림, `DialogResult`로 확인/취소 구분, `Result` 속성으로 값 돌려받기, `ErrorProvider`로 입력 검사
+- **디자이너에서 바꿔 볼 것**: `Ex07FriendDialog`의 `AcceptButton`/`CancelButton`, `FormBorderStyle`
+- **직접 해 보기**
+  - 친구에 "전화번호" 칸 추가 (`Friend` record + 대화상자 + 검사)
+  - 이름이 같은 친구가 이미 있으면 추가 안 하기
+
+### 08 주소록 — DataGridView + 바인딩 + 저장
+
+- **볼 것**: `BindingList<Contact>` → `BindingSource` → `DataGridView` 연결, 열의 `DataPropertyName`, 표에서 고치면 목록도 바뀜(양방향), JSON 저장 위치 `%AppData%\WinFormsStudy\contacts.json`
+- **디자이너에서 바꿔 볼 것**: `dgvContacts` 우클릭 → 열 편집(헤더 글자, 너비, `AutoSizeMode`), `AlternatingRowsDefaultCellStyle`
+- **직접 해 보기**
+  - "생일" 열 추가 (`Contact`에 속성 + 디자이너에서 열 추가 + `DataPropertyName`)
+  - 위에 검색 텍스트박스를 두고 이름으로 거르기 (힌트: 걸러낸 새 `BindingList`를 `bindingSource1.DataSource`에 넣기)
+
+### 09 스톱워치 — Timer
+
+- **볼 것**: `Timer`는 화면 갱신만, 시간 재기는 `Stopwatch`가 함 (이유는 코드 맨 위 주석), 랩을 `Items.Insert(0, ...)`로 맨 위에 넣기
+- **디자이너에서 바꿔 볼 것**: `timer1`(폼 아래 회색 칸)의 `Interval`을 500으로 → 화면이 뚝뚝 끊기는 것 보기
+- **직접 해 보기**
+  - 가장 빠른 랩을 초록색으로 표시 (힌트: `ListBox`의 `DrawMode = OwnerDrawFixed` + `DrawItem` 이벤트)
+  - 스페이스바로 시작/정지 (폼 `KeyPreview = true` + `KeyDown`)
+
+### 10 미니 그림판 — 마우스 · 그리기
+
+- **볼 것**: `MouseDown → MouseMove → MouseUp` 흐름, `Bitmap`에 그리고 `PictureBox`가 보여 줌, 오른쪽 버튼 = 지우개, 창을 키우면 도화지도 커짐
+- **디자이너에서 바꿔 볼 것**: `picCanvas`의 `Cursor`, `trkWidth`의 `Maximum`
+- **직접 해 보기**
+  - 색 버튼 5개(빨강·파랑·초록·노랑·검정)를 도구 막대에 추가해서 한 번에 색 바꾸기
+  - Ctrl+Z 되돌리기 (힌트: 그리기 시작할 때 `_bitmap`을 복사해서 `Stack<Bitmap>`에 넣기)
+
+---
+
+## 막혔을 때
+
+- **디자이너가 안 열려요** → 먼저 빌드(Ctrl+Shift+B)하고 다시 열어 보기
+- **이벤트를 연결했는데 안 돼요** → 속성 창 ⚡에서 그 이벤트 옆에 메서드 이름이 있는지 확인
+- **이벤트 메서드를 지웠더니 오류** → `.Designer.cs`에 `+= 메서드이름;` 줄이 남아 있어요. 그 줄도 지우기
+- 원래대로 돌리고 싶으면 이 폴더를 git으로 관리해 두면 편해요 (`git init` → 공부 전에 커밋)
