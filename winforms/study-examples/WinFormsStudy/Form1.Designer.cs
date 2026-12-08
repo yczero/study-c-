@@ -1,4 +1,4 @@
-﻿namespace WinFormsStudy
+namespace WinFormsStudy
 {
     partial class Form1
     {
@@ -51,7 +51,7 @@
             lblSub.Name = "lblSub";
             lblSub.Size = new Size(380, 19);
             lblSub.TabIndex = 1;
-            lblSub.Text = "버튼을 누르면 예제 창이 열립니다. 코드는 Examples 폴더에 있어요.";
+            lblSub.Text = "버튼을 누르면 예제 창이 열립니다. 코드는 Examples, Projects 폴더에 있어요.";
             //
             // flpExamples
             //
@@ -60,7 +60,7 @@
             flpExamples.FlowDirection = FlowDirection.TopDown;
             flpExamples.Location = new Point(20, 86);
             flpExamples.Name = "flpExamples";
-            flpExamples.Size = new Size(460, 516);
+            flpExamples.Size = new Size(460, 696);
             flpExamples.TabIndex = 2;
             flpExamples.WrapContents = false;
             //
@@ -68,7 +68,7 @@
             //
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(500, 620);
+            ClientSize = new Size(500, 800);
             Controls.Add(flpExamples);
             Controls.Add(lblSub);
             Controls.Add(lblTitle);

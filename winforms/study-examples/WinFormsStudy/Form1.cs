@@ -1,9 +1,10 @@
 using WinFormsStudy.Examples;
+using WinFormsStudy.Projects;
 
 namespace WinFormsStudy
 {
     // 예제 메뉴. 화면(제목, 빈 FlowLayoutPanel)은 디자이너로 만들고,
-    // 버튼 10개는 아래 목록을 보고 코드로 만든다. (목록에 한 줄 추가하면 버튼도 하나 늘어남)
+    // 버튼은 아래 목록을 보고 코드로 만든다. (목록에 한 줄 추가하면 버튼도 하나 늘어남)
     public partial class Form1 : Form
     {
         readonly (string Title, Func<Form> Create)[] _examples =
@@ -18,6 +19,10 @@ namespace WinFormsStudy
             ("08  DataGridView — 주소록 + 저장", () => new Ex08Contacts()),
             ("09  Timer — 스톱워치", () => new Ex09Stopwatch()),
             ("10  마우스 · 그리기 — 미니 그림판", () => new Ex10Paint()),
+            ("11  ★ 미니 프로젝트 — 카페 키오스크", () => new KioskForm()),
+            ("12  ★ 미니 프로젝트 — 도서 대여 관리", () => new LibraryForm()),
+            ("13  ★ 미니 프로젝트 — 파일 탐색기", () => new ExplorerForm()),
+            ("14  ★ 미니 프로젝트 — 일정 관리 + 알림", () => new PlannerForm()),
         ];
 
         public Form1()

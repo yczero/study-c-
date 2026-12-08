@@ -38,9 +38,9 @@ namespace WinFormsStudy.Examples
             grpOpacity.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trkOpacity).BeginInit();
             SuspendLayout();
-            //
+            // 
             // grpDday
-            //
+            // 
             grpDday.Controls.Add(lblDday);
             grpDday.Controls.Add(dtpTarget);
             grpDday.Controls.Add(lblTarget);
@@ -50,26 +50,9 @@ namespace WinFormsStudy.Examples
             grpDday.TabIndex = 0;
             grpDday.TabStop = false;
             grpDday.Text = "D-day 계산 (DateTimePicker)";
-            //
-            // lblTarget
-            //
-            lblTarget.AutoSize = true;
-            lblTarget.Location = new Point(16, 30);
-            lblTarget.Name = "lblTarget";
-            lblTarget.Size = new Size(65, 19);
-            lblTarget.TabIndex = 0;
-            lblTarget.Text = "목표 날짜";
-            //
-            // dtpTarget
-            //
-            dtpTarget.Location = new Point(16, 56);
-            dtpTarget.Name = "dtpTarget";
-            dtpTarget.Size = new Size(230, 25);
-            dtpTarget.TabIndex = 1;
-            dtpTarget.ValueChanged += dtpTarget_ValueChanged;
-            //
+            // 
             // lblDday
-            //
+            // 
             lblDday.Font = new Font("맑은 고딕", 20F, FontStyle.Bold);
             lblDday.ForeColor = Color.RoyalBlue;
             lblDday.Location = new Point(260, 30);
@@ -78,9 +61,26 @@ namespace WinFormsStudy.Examples
             lblDday.TabIndex = 2;
             lblDday.Text = "D-day";
             lblDday.TextAlign = ContentAlignment.MiddleCenter;
-            //
+            // 
+            // dtpTarget
+            // 
+            dtpTarget.Location = new Point(16, 56);
+            dtpTarget.Name = "dtpTarget";
+            dtpTarget.Size = new Size(230, 25);
+            dtpTarget.TabIndex = 1;
+            dtpTarget.ValueChanged += dtpTarget_ValueChanged;
+            // 
+            // lblTarget
+            // 
+            lblTarget.AutoSize = true;
+            lblTarget.Location = new Point(16, 30);
+            lblTarget.Name = "lblTarget";
+            lblTarget.Size = new Size(70, 19);
+            lblTarget.TabIndex = 0;
+            lblTarget.Text = "목표 날짜";
+            // 
             // grpBmi
-            //
+            // 
             grpBmi.Controls.Add(lblBmi);
             grpBmi.Controls.Add(pgbBmi);
             grpBmi.Controls.Add(nudWeight);
@@ -93,40 +93,26 @@ namespace WinFormsStudy.Examples
             grpBmi.TabIndex = 1;
             grpBmi.TabStop = false;
             grpBmi.Text = "BMI 계산 (NumericUpDown + ProgressBar)";
-            //
-            // lblHeight
-            //
-            lblHeight.AutoSize = true;
-            lblHeight.Location = new Point(16, 32);
-            lblHeight.Name = "lblHeight";
-            lblHeight.Size = new Size(54, 19);
-            lblHeight.TabIndex = 0;
-            lblHeight.Text = "키 (cm)";
-            //
-            // nudHeight
-            //
-            nudHeight.DecimalPlaces = 1;
-            nudHeight.Location = new Point(100, 30);
-            nudHeight.Maximum = new decimal(new int[] { 230, 0, 0, 0 });
-            nudHeight.Minimum = new decimal(new int[] { 100, 0, 0, 0 });
-            nudHeight.Name = "nudHeight";
-            nudHeight.Size = new Size(110, 25);
-            nudHeight.TabIndex = 1;
-            nudHeight.TextAlign = HorizontalAlignment.Right;
-            nudHeight.Value = new decimal(new int[] { 170, 0, 0, 0 });
-            nudHeight.ValueChanged += Bmi_Changed;
-            //
-            // lblWeight
-            //
-            lblWeight.AutoSize = true;
-            lblWeight.Location = new Point(230, 32);
-            lblWeight.Name = "lblWeight";
-            lblWeight.Size = new Size(80, 19);
-            lblWeight.TabIndex = 2;
-            lblWeight.Text = "몸무게 (kg)";
-            //
+            // 
+            // lblBmi
+            // 
+            lblBmi.Font = new Font("맑은 고딕", 12F, FontStyle.Bold);
+            lblBmi.Location = new Point(16, 106);
+            lblBmi.Name = "lblBmi";
+            lblBmi.Size = new Size(424, 28);
+            lblBmi.TabIndex = 5;
+            lblBmi.Text = "BMI";
+            // 
+            // pgbBmi
+            // 
+            pgbBmi.Location = new Point(16, 72);
+            pgbBmi.Maximum = 40;
+            pgbBmi.Name = "pgbBmi";
+            pgbBmi.Size = new Size(424, 24);
+            pgbBmi.TabIndex = 4;
+            // 
             // nudWeight
-            //
+            // 
             nudWeight.DecimalPlaces = 1;
             nudWeight.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
             nudWeight.Location = new Point(330, 30);
@@ -138,26 +124,40 @@ namespace WinFormsStudy.Examples
             nudWeight.TextAlign = HorizontalAlignment.Right;
             nudWeight.Value = new decimal(new int[] { 65, 0, 0, 0 });
             nudWeight.ValueChanged += Bmi_Changed;
-            //
-            // pgbBmi
-            //
-            pgbBmi.Location = new Point(16, 72);
-            pgbBmi.Maximum = 40;
-            pgbBmi.Name = "pgbBmi";
-            pgbBmi.Size = new Size(424, 24);
-            pgbBmi.TabIndex = 4;
-            //
-            // lblBmi
-            //
-            lblBmi.Font = new Font("맑은 고딕", 12F, FontStyle.Bold);
-            lblBmi.Location = new Point(16, 106);
-            lblBmi.Name = "lblBmi";
-            lblBmi.Size = new Size(424, 28);
-            lblBmi.TabIndex = 5;
-            lblBmi.Text = "BMI";
-            //
+            // 
+            // lblWeight
+            // 
+            lblWeight.AutoSize = true;
+            lblWeight.Location = new Point(230, 32);
+            lblWeight.Name = "lblWeight";
+            lblWeight.Size = new Size(79, 19);
+            lblWeight.TabIndex = 2;
+            lblWeight.Text = "몸무게 (kg)";
+            // 
+            // nudHeight
+            // 
+            nudHeight.DecimalPlaces = 1;
+            nudHeight.Location = new Point(100, 30);
+            nudHeight.Maximum = new decimal(new int[] { 230, 0, 0, 0 });
+            nudHeight.Minimum = new decimal(new int[] { 100, 0, 0, 0 });
+            nudHeight.Name = "nudHeight";
+            nudHeight.Size = new Size(110, 25);
+            nudHeight.TabIndex = 1;
+            nudHeight.TextAlign = HorizontalAlignment.Right;
+            nudHeight.Value = new decimal(new int[] { 170, 0, 0, 0 });
+            nudHeight.ValueChanged += Bmi_Changed;
+            // 
+            // lblHeight
+            // 
+            lblHeight.AutoSize = true;
+            lblHeight.Location = new Point(16, 32);
+            lblHeight.Name = "lblHeight";
+            lblHeight.Size = new Size(55, 19);
+            lblHeight.TabIndex = 0;
+            lblHeight.Text = "키 (cm)";
+            // 
             // grpOpacity
-            //
+            // 
             grpOpacity.Controls.Add(lblOpacity);
             grpOpacity.Controls.Add(trkOpacity);
             grpOpacity.Location = new Point(12, 282);
@@ -166,9 +166,19 @@ namespace WinFormsStudy.Examples
             grpOpacity.TabIndex = 2;
             grpOpacity.TabStop = false;
             grpOpacity.Text = "창 투명도 (TrackBar)";
-            //
+            // 
+            // lblOpacity
+            // 
+            lblOpacity.Font = new Font("맑은 고딕", 12F, FontStyle.Bold);
+            lblOpacity.Location = new Point(356, 32);
+            lblOpacity.Name = "lblOpacity";
+            lblOpacity.Size = new Size(84, 28);
+            lblOpacity.TabIndex = 1;
+            lblOpacity.Text = "100%";
+            lblOpacity.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // trkOpacity
-            //
+            // 
             trkOpacity.LargeChange = 10;
             trkOpacity.Location = new Point(16, 30);
             trkOpacity.Maximum = 100;
@@ -180,22 +190,12 @@ namespace WinFormsStudy.Examples
             trkOpacity.TickFrequency = 10;
             trkOpacity.Value = 100;
             trkOpacity.Scroll += trkOpacity_Scroll;
-            //
-            // lblOpacity
-            //
-            lblOpacity.Font = new Font("맑은 고딕", 12F, FontStyle.Bold);
-            lblOpacity.Location = new Point(356, 32);
-            lblOpacity.Name = "lblOpacity";
-            lblOpacity.Size = new Size(84, 28);
-            lblOpacity.TabIndex = 1;
-            lblOpacity.Text = "100%";
-            lblOpacity.TextAlign = ContentAlignment.MiddleRight;
-            //
+            // 
             // Ex04DateNumber
-            //
+            // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(484, 396);
+            ClientSize = new Size(498, 414);
             Controls.Add(grpOpacity);
             Controls.Add(grpBmi);
             Controls.Add(grpDday);
