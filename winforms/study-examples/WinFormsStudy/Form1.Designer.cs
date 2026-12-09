@@ -60,7 +60,7 @@ namespace WinFormsStudy
             flpExamples.FlowDirection = FlowDirection.TopDown;
             flpExamples.Location = new Point(20, 86);
             flpExamples.Name = "flpExamples";
-            flpExamples.Size = new Size(460, 772);
+            flpExamples.Size = new Size(460, 820);
             flpExamples.TabIndex = 2;
             flpExamples.WrapContents = false;
             //
@@ -68,7 +68,7 @@ namespace WinFormsStudy
             //
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(500, 876);
+            ClientSize = new Size(500, 924);
             Controls.Add(flpExamples);
             Controls.Add(lblSub);
             Controls.Add(lblTitle);
