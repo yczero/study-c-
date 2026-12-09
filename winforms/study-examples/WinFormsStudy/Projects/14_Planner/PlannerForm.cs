@@ -164,7 +164,7 @@ namespace WinFormsStudy.Projects
             foreach (var s in due) s.Notified = true;
             Save();
 
-            string text = string.Join(Environment.NewLine, due.Select(s => $"{s.At:M/d HH:mm}  {s.Title}"));
+            string text = string.Join(Environment.NewLine, due.Select(s => $"{s.At:M'/'d HH:mm}  {s.Title}"));
             notifyIcon1.ShowBalloonTip(8000, "일정 알림", text, ToolTipIcon.Info);
         }
 

@@ -24,6 +24,7 @@ namespace WinFormsStudy
             ("13  ★ 미니 프로젝트 — 파일 탐색기", () => new ExplorerForm()),
             ("14  ★ 미니 프로젝트 — 일정 관리 + 알림", () => new PlannerForm()),
             ("15  ★ 미니 프로젝트 — 시험 문제 프로그램", () => new QuizStartForm()),
+            ("16  ★ 미니 프로젝트 — 회의실 예약 시간표", () => new RoomBookingForm()),
         ];
 
         public Form1()
