@@ -2,11 +2,11 @@
 
 [← WinForms 노트로](../README.md)
 
-완성된 예제 10개와 **미니 프로젝트 4개**가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
-
-![예제 10개 실행 화면](images/screens.png)
+완성된 예제 10개와 **미니 프로젝트 5개**가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
 
 > Visual Studio가 없는 곳에서는 GitHub에서 바로 읽을 수 있게 해 뒀어요. 미니 프로젝트는 화면 사진에 **번호 이름표**가 붙어 있고, 표에서 번호 → 컨트롤 이름 → 코드 줄로 바로 따라갈 수 있어요.
+
+![예제 10개 실행 화면](images/screens.png)
 
 ## 여는 법
 
@@ -27,16 +27,17 @@ WinFormsStudy/
 │  ├─ Ex01Hello.cs            ← 내가 쓰는 코드 (이벤트 처리)
 │  ├─ Ex01Hello.Designer.cs   ← 디자이너가 만든 코드 (컨트롤 배치)
 │  └─ ...
-└─ Projects/               미니 프로젝트 11~14 (여러 기능을 섞은 작은 앱)
+└─ Projects/               미니 프로젝트 11~15 (여러 기능을 섞은 작은 앱)
    ├─ 11_Kiosk/              폴더마다 README.md (이름표 붙은 화면 + 코드 줄 링크)
    ├─ 12_Library/
    ├─ 13_Explorer/
-   └─ 14_Planner/
+   ├─ 14_Planner/
+   └─ 15_Quiz/
 ```
 
 ## 공부 순서 추천
 
-01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14
+01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14 → 15
 
 각 예제마다 **볼 것 → 디자이너에서 바꿔 볼 것 → 직접 해 보기** 순서로 해 보세요.
 
@@ -124,7 +125,7 @@ WinFormsStudy/
 
 ---
 
-## 미니 프로젝트 (11~14)
+## 미니 프로젝트 (11~15)
 
 예제 01~10에서 하나씩 본 기능을 섞어서 만든 작은 앱이에요. 폴더마다 README가 있어요.
 
@@ -134,6 +135,7 @@ WinFormsStudy/
 | [![도서 대여](images/12-library.png)](WinFormsStudy/Projects/12_Library/README.md) | **[12 도서 대여 관리](WinFormsStudy/Projects/12_Library/README.md)**<br>검색 → 대여 → 반납 → 연체료 | LINQ 검색, 줄마다 색 바꾸기, 자동완성 콤보박스, JSON 저장 |
 | [![탐색기](images/13-explorer.png)](WinFormsStudy/Projects/13_Explorer/README.md) | **[13 파일 탐색기](WinFormsStudy/Projects/13_Explorer/README.md)**<br>폴더 트리 + 파일 목록 (읽기 전용) | TreeView, ListView, ImageList, SplitContainer, ToolStrip, 우클릭 메뉴 |
 | [![일정](images/14-planner.png)](WinFormsStudy/Projects/14_Planner/README.md) | **[14 일정 관리 + 알림](WinFormsStudy/Projects/14_Planner/README.md)**<br>달력 → 일정 → 시간 되면 풍선 알림 | MonthCalendar, CheckedListBox, NotifyIcon(트레이), ToolTip |
+| [![시험](images/15-exam.png)](WinFormsStudy/Projects/15_Quiz/README.md) | **[15 시험 문제 프로그램](WinFormsStudy/Projects/15_Quiz/README.md)**<br>시험 → 채점 → 차트 → 틀린 문제 다시 풀기 + 문제 은행 | UserControl 직접 만들기, 이벤트 직접 만들기, 컨트롤 코드로 만들기, 겹친 패널, Paint로 차트 |
 
 각 README는 이런 순서예요: **화면 사진(번호 이름표) → 번호별 컨트롤 표(이름 · 종류 · 하는 일 · 코드 줄 링크) → 기능 흐름 따라가기 → 직접 해 보기**
 
