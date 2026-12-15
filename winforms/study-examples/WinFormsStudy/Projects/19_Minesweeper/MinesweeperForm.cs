@@ -22,13 +22,13 @@ namespace WinFormsStudy.Projects
             Color.Empty, Color.Blue, Color.Green, Color.Red, Color.Navy,
             Color.Maroon, Color.Teal, Color.Black, Color.Gray,
         ];
-        static readonly Color OpenBack = Color.FromArgb(236, 236, 236);
-        static readonly Color OpenBorder = Color.FromArgb(200, 200, 200);
+        static readonly Color OpenBack = Color.FromArgb(250, 250, 250);
+        static readonly Color OpenBorder = Color.FromArgb(210, 210, 210);
         static readonly Color ExplodedBack = Color.FromArgb(240, 80, 80);
 
         readonly string _recordFile;
         readonly Font _cellFont = new("맑은 고딕", 11F, FontStyle.Bold);
-        Dictionary<string, int> _records = [];
+        Dictionary<string, int> _records = new();
         MineBoard _board = new(MineLevel.All[0]);
         Button[,] _buttons = new Button[0, 0];
         int _seconds;
