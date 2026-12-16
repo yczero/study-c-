@@ -26,6 +26,7 @@ namespace WinFormsStudy
             ("15  ★ 미니 프로젝트 — 시험 문제 프로그램", () => new QuizStartForm()),
             ("19  ★ 미니 프로젝트 — 지뢰찾기", () => new MinesweeperForm()),
             ("20  ★ 미니 프로젝트 — 미니 그림판", () => new PaintForm()),
+            ("21  ★ 미니 프로젝트 — 칸반 보드 (할 일 관리)", () => new KanbanForm()),
         ];
 
         public Form1()
