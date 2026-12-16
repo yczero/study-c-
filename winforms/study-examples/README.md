@@ -2,7 +2,7 @@
 
 [← WinForms 노트로](../README.md)
 
-완성된 예제 10개와 **미니 프로젝트 8개**가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
+완성된 예제 10개와 **미니 프로젝트 9개**가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
 
 > Visual Studio가 없는 곳에서는 GitHub에서 바로 읽을 수 있게 해 뒀어요. 미니 프로젝트는 화면 사진에 **번호 이름표**가 붙어 있고, 표에서 번호 → 컨트롤 이름 → 코드 줄로 바로 따라갈 수 있어요.
 
@@ -27,7 +27,7 @@ WinFormsStudy/
 │  ├─ Ex01Hello.cs            ← 내가 쓰는 코드 (이벤트 처리)
 │  ├─ Ex01Hello.Designer.cs   ← 디자이너가 만든 코드 (컨트롤 배치)
 │  └─ ...
-└─ Projects/               미니 프로젝트 11~15, 19~21 (여러 기능을 섞은 작은 앱)
+└─ Projects/               미니 프로젝트 11~15, 19~22 (여러 기능을 섞은 작은 앱)
    ├─ 11_Kiosk/              폴더마다 README.md (이름표 붙은 화면 + 코드 줄 링크)
    ├─ 12_Library/
    ├─ 13_Explorer/
@@ -35,12 +35,13 @@ WinFormsStudy/
    ├─ 15_Quiz/
    ├─ 19_Minesweeper/
    ├─ 20_Paint/
-   └─ 21_Kanban/
+   ├─ 21_Kanban/
+   └─ 22_Pomodoro/
 ```
 
 ## 공부 순서 추천
 
-01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14 → 15 → 19 → 20 → 21
+01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14 → 15 → 19 → 20 → 21 → 22
 
 각 예제마다 **볼 것 → 디자이너에서 바꿔 볼 것 → 직접 해 보기** 순서로 해 보세요.
 
@@ -128,7 +129,7 @@ WinFormsStudy/
 
 ---
 
-## 미니 프로젝트 (11~15, 19~21)
+## 미니 프로젝트 (11~15, 19~22)
 
 예제 01~10에서 하나씩 본 기능을 섞어서 만든 작은 앱이에요. 폴더마다 README가 있어요.
 
@@ -142,6 +143,7 @@ WinFormsStudy/
 | [![지뢰찾기](images/19-minesweeper.png)](WinFormsStudy/Projects/19_Minesweeper/README.md) | **[19 지뢰찾기](WinFormsStudy/Projects/19_Minesweeper/README.md)**<br>난이도 고르기 → 칸 열기 · 깃발 → 승리 · 최고 기록 | 버튼 수백 개를 코드로 만들고 지우기, 마우스 왼쪽·오른쪽 구분, Queue로 이어 열기, 규칙 클래스와 화면 나누기, Timer |
 | [![그림판](images/20-paint.png)](WinFormsStudy/Projects/20_Paint/README.md) | **[20 미니 그림판](WinFormsStudy/Projects/20_Paint/README.md)**<br>도구 · 색 · 굵기 고르기 → 마우스로 그리기 → 실행 취소 → 저장 | MenuStrip과 단축키, 색 · 열기 · 저장 대화상자, Bitmap에 직접 그리기, 실행 취소 쌓기, 채우기(LockBits), 닫을 때 저장 확인 |
 | [![칸반](images/21-kanban.png)](WinFormsStudy/Projects/21_Kanban/README.md) | **[21 칸반 보드](WinFormsStudy/Projects/21_Kanban/README.md)**<br>카드 만들기 → 끌어서 옮기기 → 검색 · 태그 · 마감 거르기 → 마크다운 내보내기 | UserControl 카드와 마우스 넘겨주기, 드래그 앤 드롭(놓을 자리 표시), ContextMenuStrip, CheckedListBox, ProgressBar, ProcessCmdKey 단축키, 지우기 되돌리기, BeginInvoke |
+| [![뽀모도로](images/22-pomodoro.png)](WinFormsStudy/Projects/22_Pomodoro/README.md) | **[22 뽀모도로 타이머](WinFormsStudy/Projects/22_Pomodoro/README.md)**<br>집중 25분 → 휴식 5분 → … → 기록 · 최근 7일 차트 | Control을 물려받아 원형 링 · 막대 차트 직접 그리기, 끝나는 시각으로 정확한 타이머, 상태 기계, 숫자를 그린 트레이 아이콘(GetHicon + DestroyIcon), 알림 소리, 항상 위, ListView |
 
 각 README는 이런 순서예요: **화면 사진(번호 이름표) → 번호별 컨트롤 표(이름 · 종류 · 하는 일 · 코드 줄 링크) → 기능 흐름 따라가기 → 직접 해 보기**
 
