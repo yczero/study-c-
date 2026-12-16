@@ -102,16 +102,16 @@ class Win:
         self.text("?", cx - r, cy - r, r*1.4, color=(1, 1, 1), font=SYM, bold=True, align="center", w=2*r, h=2*r)
 
     # ---- 번호 이름표 ----
-    def label(self, n, box):
-        self.labels.append((n, box))
+    def label(self, n, box, anchor="corner"):
+        self.labels.append((n, box, anchor))
 
     def save(self, path):
         cr = self.cr
         cr.set_line_width(3)
-        for _, (x, y, w, h) in self.labels:
+        for _, (x, y, w, h), _ in self.labels:
             cr.set_source_rgb(*CRIMSON); cr.rectangle(x+1.5, y+1.5, w-3, h-3); cr.stroke()
-        for n, (x, y, w, h) in self.labels:
-            cx, cy = x+1, y+1
+        for n, (x, y, w, h), anchor in self.labels:
+            cx, cy = (x+1, y+1) if anchor == "corner" else (x+w+13, y+h/2)   # "right" = 상자 오른쪽 바깥
             cr.arc(cx, cy, 10.5, 0, 2*math.pi); cr.set_source_rgb(.2, .05, .06); cr.fill()
             cr.arc(cx, cy, 9.5, 0, 2*math.pi); cr.set_source_rgb(*CRIMSON); cr.fill()
             self.text(str(n), cx-10, cy-10, 11 if n < 10 else 10, color=(1, 1, 1), bold=True, align="center", w=20, h=20)
