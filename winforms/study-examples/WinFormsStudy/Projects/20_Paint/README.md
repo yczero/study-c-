@@ -44,6 +44,43 @@
 
 > 그림은 실제 캡처가 아니라 같은 모양으로 다시 그린 것이에요. 실행해서 직접 캡처해 바꿔 넣어도 좋아요.
 
+## 파일 메뉴 (클릭하거나 Alt+F)
+
+![파일 메뉴](../../../images/20-paint-menu.png)
+
+메뉴 글자의 `(&F)`처럼 `&` 뒤 글자가 Alt 단축키가 돼요. 오른쪽의 Ctrl+N 같은 글자는 `ShortcutKeys`를 정하면 저절로 붙어요. ([PaintForm.Designer.cs:92](PaintForm.Designer.cs#L92))
+
+| 번호 | 이름 | 하는 일 | 코드 |
+| --- | --- | --- | --- |
+| 1 | `mnuNew` | 저장 확인 → 흰 그림 새로 | [PaintForm.cs:271](PaintForm.cs#L271) |
+| 2 | `mnuOpen` | 저장 확인 → `openFileDialog1` → 그림 읽기 | [PaintForm.cs:276](PaintForm.cs#L276) |
+| 3 | `mnuSave` | 저장한 적이 없으면 "다른 이름으로 저장"으로 | [PaintForm.cs:305](PaintForm.cs#L305) |
+| 4 | `mnuSaveAs` | `saveFileDialog1` → 확장자(.png · .jpg · .bmp)로 형식 고르기 | [PaintForm.cs:313](PaintForm.cs#L313) |
+| 5 | `mnuExit` | `Close()`만 부름. 저장 확인은 `FormClosing`에서 | [PaintForm.cs:309](PaintForm.cs#L309) |
+
+## 도형 그리는 중 (사각형 도구로 끄는 동안)
+
+![사각형 미리 보기](../../../images/20-paint-shape.png)
+
+| 번호 | 이름 | 하는 일 | 코드 |
+| --- | --- | --- | --- |
+| 1 | `btnRect` | 사각형 도구. 누른 버튼만 `Checked` | [PaintForm.cs:107](PaintForm.cs#L107) |
+| 2 | `chkFill` | 사각형 · 원일 때만 켜짐 | [PaintForm.cs:112](PaintForm.cs#L112) |
+| 3 | 미리 보기 | `_image`가 아니라 Paint 이벤트에서만 그린 사각형. 마우스를 떼야 진짜 그림에 들어가요 | [PaintForm.cs:228](PaintForm.cs#L228) |
+| 4 | `lblPos` | 지금 마우스 위치 = 사각형의 끝점 | [PaintForm.cs:195](PaintForm.cs#L195) |
+
+## 저장 확인 창 (바뀐 그림이 있는데 닫거나 새로 만들거나 열 때)
+
+![저장 확인 창](../../../images/20-paint-confirm.png)
+
+`MessageBox.Show(..., MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)`의 답에 따라 계속할지 정해요. → [PaintForm.cs:347](PaintForm.cs#L347)
+
+| 번호 | 누르면 | 결과 | 코드 |
+| --- | --- | --- | --- |
+| 1 | 예 | 저장. 저장 대화상자에서 취소하면 계속하지 않아요 | [PaintForm.cs:355](PaintForm.cs#L355) |
+| 2 | 아니요 | 저장 안 하고 계속 (그림은 버려짐) | [PaintForm.cs:356](PaintForm.cs#L356) |
+| 3 | 취소 | 아무것도 안 함. 닫는 중이었으면 `e.Cancel = true` | [PaintForm.cs:364](PaintForm.cs#L364) |
+
 ## 기능 흐름 따라가기
 
 **펜으로 그리기**
