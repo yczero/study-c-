@@ -46,6 +46,38 @@
 
 > 그림은 실제 캡처가 아니라 같은 모양으로 다시 그린 것이에요. 실행해서 직접 캡처해 바꿔 넣어도 좋아요.
 
+## 졌을 때
+
+![지뢰를 밟은 화면](../../../images/19-minesweeper-lose.png)
+
+지뢰를 밟으면 `EndGame(won: false)`에서 타이머를 멈추고 `PaintAll()`로 480칸을 한 번에 다시 칠해요. 이때만 지뢰 위치와 틀린 깃발이 보여요.
+
+| 번호 | 이름 | 하는 일 | 코드 |
+| --- | --- | --- | --- |
+| 1 | `btnFace` | 😵 얼굴. 누르면 새 게임 | [MinesweeperForm.cs:239](MinesweeperForm.cs#L239) |
+| 2 | 밟은 지뢰 | 이 칸만 빨간 바탕 (`Exploded`에 기억해 둔 칸) | [MinesweeperForm.cs:188](MinesweeperForm.cs#L188) |
+| 3 | 다른 지뢰 | 깃발을 안 꽂은 지뢰는 ● | [MinesweeperForm.cs:188](MinesweeperForm.cs#L188) |
+| 4 | 틀린 깃발 | 지뢰가 아닌데 깃발을 꽂은 칸은 ✕ | [MinesweeperForm.cs:193](MinesweeperForm.cs#L193) |
+| 5 | `lblStatus` | 진 메시지 | [MinesweeperForm.cs:258](MinesweeperForm.cs#L258) |
+
+## 이겼을 때
+
+![이긴 화면](../../../images/19-minesweeper-win.png)
+
+| 번호 | 이름 | 하는 일 | 코드 |
+| --- | --- | --- | --- |
+| 1 | `lblMines` | 이기면 0. 남은 지뢰에 깃발이 자동으로 꽂히니까 | [MinesweeperForm.cs:237](MinesweeperForm.cs#L237) |
+| 2 | `btnFace` | 😎 얼굴 | [MinesweeperForm.cs:239](MinesweeperForm.cs#L239) |
+| 3 | 자동 깃발 | 깃발을 안 꽂았던 지뢰에도 깃발 | [MinesweeperForm.cs:197](MinesweeperForm.cs#L197) |
+| 4 | `lblStatus` | 걸린 시간. 지금까지 기록보다 빠르면 "새 기록" | [MinesweeperForm.cs:277](MinesweeperForm.cs#L277) |
+| 5 | `lblBest` | 새 기록이면 JSON에 저장하고 여기도 바뀜 | [MinesweeperForm.cs:280](MinesweeperForm.cs#L280) |
+
+## 최고 기록 창 (`btnRecords`)
+
+![최고 기록 창](../../../images/19-records.png)
+
+창을 따로 만들지 않고 `MessageBox.Show`로 보여 줘요. 난이도 3개를 `Select`로 한 줄씩 글자로 바꾸고 `string.Join("\n", ...)`으로 이어 붙여요. 기록이 없는 난이도는 `-`. → [MinesweeperForm.cs:287](MinesweeperForm.cs#L287)
+
 ## 기능 흐름 따라가기
 
 **칸 버튼 만들기** ([MinesweeperForm.cs:72](MinesweeperForm.cs#L72))
@@ -94,4 +126,4 @@ Queue가 빌 때까지:
 - "사용자 지정" 난이도 추가 (줄 · 칸 · 지뢰 수를 묻는 대화상자. 지뢰가 칸 수 − 9보다 많으면 막기)
 - 진 다음에 **한 번만 되돌리기** (밟기 직전 상태를 기억해 두기)
 - 기록을 시간만이 아니라 날짜와 함께 3등까지 저장하기 (`Dictionary<string, List<MineRecord>>`)
-- 버튼 대신 16번처럼 `OnPaint`로 판을 직접 그려 보고, 고급 판에서 새 게임 속도 비교하기
+- 버튼 대신 `OnPaint`로 판을 직접 그려 보고, 고급 판에서 새 게임 속도 비교하기
