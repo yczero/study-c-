@@ -31,6 +31,19 @@
 - 저장 위치: `%AppData%\WinFormsStudy\kanban.json` (처음 실행하면 예시 카드 7장)
 - 단축키: **Ctrl+N** 새 카드 · **Enter** 수정 · **Delete** 삭제 · **Ctrl+Z** 되돌리기 · **Ctrl+D** 복제 · **Ctrl+← →** 옆 칸으로 · **Ctrl+F** 검색 · **Esc** 검색 지우기
 
+## 따라 해 보기 (처음 켰을 때 이 순서로 눌러 보세요)
+
+1. 메뉴에서 **21**을 누르면 예시 카드 7장이 있는 보드가 떠요. (할 일 3 · 하는 중 2 · 완료 2)
+2. **"드래그 앤 드롭 이해하기"** 카드를 한 번 눌러요. 파란 테두리가 생기고, 위의 **수정 · 삭제** 버튼이 켜져요.
+3. **"운동 30분"** 카드를 마우스로 끌어서 **하는 중** 칸으로 가져가요. 놓을 자리에 파란 줄이 따라다녀요. 놓으면 칸 제목의 숫자가 바뀌어요.
+4. 카드 위에서 **오른쪽 클릭** → **옮기기 ▶**. 지금 있는 칸에는 체크가 있고 눌리지 않아요.
+5. 검색 칸에 **공부**를 쳐요. 칸 제목이 "보이는 수 / 전체 수"로 바뀌어요.
+6. 카드 하나를 고르고 **Delete** → 오른쪽 아래 **↶ 되돌리기** 링크(또는 Ctrl+Z)로 원래 자리에 돌아와요.
+7. 카드를 **두 번 누르면** 수정 창이 떠요. 제목을 지우고 **저장**을 누르면 빨간 느낌표가 뜨고 창이 안 닫혀요.
+8. 창을 닫았다가 다시 열면 그대로예요. 바꿀 때마다 `kanban.json`에 저장되기 때문이에요.
+
+> 아래 그림은 모두 **실제로 실행해서 찍은 화면**이에요. 빨간 번호는 표의 번호와 같아요.
+
 ## 메인 화면
 
 ![칸반 보드 메인 화면](../../../images/21-kanban.png)
@@ -50,7 +63,6 @@
 | 11 | `prgDone`, `lblPercent` | ToolStripProgressBar | 완료 비율 | [KanbanForm.cs:114](KanbanForm.cs#L114) |
 | 12 | `lblStatus` | ToolStripStatusLabel | 방금 한 일 | [KanbanForm.cs:138](KanbanForm.cs#L138) |
 
-> 그림은 실제 캡처가 아니라 같은 모양으로 다시 그린 것이에요. 실행해서 직접 캡처해 바꿔 넣어도 좋아요.
 
 ## 카드 한 장 (`CardView`)
 
@@ -75,12 +87,15 @@ UserControl 안의 Label을 누르면 마우스 이벤트는 카드가 아니라
 
 ![카드를 끄는 중](../../../images/21-kanban-drag.png)
 
+"운동 30분" 카드를 **하는 중** 칸의 두 카드 사이로 끌고 있는 모습이에요.
+
 | 번호 | 무엇 | 설명 | 코드 |
 | --- | --- | --- | --- |
-| 1 | 끄는 카드 | 놓기 전까지는 원래 자리에 그대로 있어요 | [KanbanForm.cs:188](KanbanForm.cs#L188) |
-| 2 | 놓을 자리 (`_dropMarker`) | 파란 Panel 하나를 칸 안의 그 자리로 옮겨 끼워요 | [KanbanForm.cs:238](KanbanForm.cs#L238) |
-| 3 | 마우스 | 커서의 작은 네모 = "옮기기"(`DragDropEffects.Move`) | [KanbanForm.cs:197](KanbanForm.cs#L197) |
-| 4 | `flpDoing` | 마우스가 위에 있는 칸. `DragOver`가 계속 불려요 | [KanbanForm.cs:197](KanbanForm.cs#L197) |
+| 1 | 끄는 카드 (`_dragCard`) | 놓기 전까지는 원래 자리(할 일 칸)에 그대로 있어요. 마우스를 놓아야 옮겨져요 | [KanbanForm.cs:188](KanbanForm.cs#L188) |
+| 2 | 놓을 자리 (`_dropMarker`) | 높이 4px짜리 파란 Panel 하나를 칸 안의 그 자리로 옮겨 끼워요. 카드 사이에 줄이 생긴 것처럼 보여요 | [KanbanForm.cs:238](KanbanForm.cs#L238) |
+| 3 | `flpDoing` | 마우스가 위에 있는 칸. 마우스가 움직일 때마다 `DragOver`가 불리고, `e.Effect = Move`라서 커서에 작은 네모(옮기기 표시)가 붙어요 | [KanbanForm.cs:197](KanbanForm.cs#L197) |
+
+> 화면 캡처에는 마우스 커서가 찍히지 않아요. 이 그림은 `DragOver`가 하는 일(파란 줄 끼우기)을 그대로 불러 놓고 찍었어요. 놓은 뒤에는 "하는 중" 칸이 **드래그 앤 드롭 이해하기 → 운동 30분 → 장보기** 순서가 되는 것까지 확인했어요.
 
 ```
 카드에서 마우스 누름 → 조금 움직임 (SystemInformation.DragSize보다 많이)
@@ -117,7 +132,8 @@ UserControl 안의 Label을 누르면 마우스 이벤트는 카드가 아니라
 | 번호 | 이름 | 설명 | 코드 |
 | --- | --- | --- | --- |
 | 1 | `txtSearch` | "공부"를 치면 그 글자가 들어간 카드만 보여요 | [KanbanModels.cs:150](KanbanModels.cs#L150) |
-| 2, 3 | 칸 제목 | 보이는 수 / 전체 수 | [KanbanForm.cs:98](KanbanForm.cs#L98) |
+| 2 | `lblTodoHeader` | "할 일 · 1 / 1": 할 일 칸에 "공부"가 들어간 카드가 1장 보이고, 전체도 1장 (1장은 지웠으니까) | [KanbanForm.cs:98](KanbanForm.cs#L98) |
+| 3 | `lblDoingHeader` | "하는 중 · 1 / 3": 3장 중 1장만 보여요 | [KanbanForm.cs:98](KanbanForm.cs#L98) |
 | 4 | `lblUndo` | `IsLink = True`라서 링크처럼 보여요. 누르거나 Ctrl+Z → 지운 자리에 되돌리기 | [KanbanForm.cs:296](KanbanForm.cs#L296) |
 
 지울 때 카드와 **원래 목록 위치**를 함께 기억해 둬요(`_lastDeleted`). 되돌리면 그 자리에 다시 넣어서 칸 안 순서도 그대로예요.
@@ -139,6 +155,16 @@ UserControl 안의 Label을 누르면 마우스 이벤트는 카드가 아니라
 | 9 | `txtNewItem`, `btnAddItem` | TextBox, Button | 적고 Enter 또는 추가 | [CardEditDialog.cs:35](CardEditDialog.cs#L35) |
 | 10 | `btnOk` | Button | 검사 → 카드에 반영 → `DialogResult = OK` | [CardEditDialog.cs:93](CardEditDialog.cs#L93) |
 | 11 | `btnCancel` | Button | `CancelButton`이라 Esc로도 닫혀요. 카드는 그대로 | — |
+
+### 제목을 비우고 저장하면
+
+![제목이 비어 있을 때](../../../images/21-edit-error.png)
+
+| 번호 | 이름 | 설명 | 코드 |
+| --- | --- | --- | --- |
+| 1 | `txtTitle` + `errorProvider1` | 오른쪽에 빨간 ⊗가 생기고, 마우스를 올리면 "제목을 적어 주세요."가 보여요. `return`으로 빠져나가서 카드도 안 바뀌고 창도 안 닫혀요 | [CardEditDialog.cs:97](CardEditDialog.cs#L97) |
+
+`MessageBox`로 막는 것보다 덜 귀찮아요. 어디가 틀렸는지 그 칸 옆에 바로 보이니까요. 제목을 다시 적으면 `SetError(txtTitle, "")`로 지워요.
 
 > 알아 두기: 이 창은 `AcceptButton`을 일부러 안 정했어요. 정하면 체크리스트 입력 칸에서 Enter를 칠 때 항목이 추가되는 대신 "저장"이 눌려서 창이 닫혀 버려요.
 
@@ -170,6 +196,18 @@ UserControl 안의 Label을 누르면 마우스 이벤트는 카드가 아니라
 ```
 
 깃허브 README나 이슈에 붙여 넣으면 체크박스 목록으로 보여요.
+
+## 확인한 것
+
+이 README의 그림을 찍으면서 프로그램으로 아래 12가지를 확인했어요. (모두 통과)
+
+- 처음 실행하면 예시 카드 7장, 칸마다 3 · 2 · 2장
+- 고른 카드가 없으면 수정 · 삭제 버튼이 꺼지고, 고르면 켜지고 파란 테두리
+- 끄는 동안 파란 줄이 마우스 아래 카드 **앞**에 끼워짐 → 놓으면 그 자리로 옮겨지고 파일에 저장
+- 우클릭 메뉴에서 지금 칸은 체크 + 꺼짐, 다른 칸은 켜짐
+- "공부" 검색 → 칸 제목이 "보이는 수 / 전체 수"
+- 지우기 → 되돌리기 링크가 보임 → 되돌리면 7장, **원래 순서 자리**로
+- 수정 창에서 제목을 비우고 저장 → 오류 표시, 카드 제목은 그대로
 
 ## 직접 해 보기
 

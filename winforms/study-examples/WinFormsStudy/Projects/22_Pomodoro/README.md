@@ -29,6 +29,17 @@
 - 저장 위치: `%AppData%\WinFormsStudy\pomodoro.json` (설정 + 기록)
 - 단축키: **스페이스** = 시작 / 일시정지
 
+## 따라 해 보기 (처음 켰을 때 이 순서로 눌러 보세요)
+
+1. 메뉴에서 **22**를 누르면 링에 **25:00**, 작은 글자로 "시작을 눌러요"가 보여요.
+2. 아래 칸에 지금 할 일(예: "칸반 README 쓰기")을 적고 **▶ 시작**(또는 스페이스). 링이 12시 방향부터 빨갛게 차오르고, 창 제목이 "24:59 집중 - 22 뽀모도로"로 바뀌어요.
+3. 창을 **최소화**해 보세요. 작업 표시줄 대신 오른쪽 아래 트레이에 남은 **분이 숫자로** 그려진 아이콘이 생겨요. 아이콘을 두 번 누르면 창이 돌아와요.
+4. 25분을 기다리기 힘들면 ⚙ **설정**에서 집중을 **1분**으로 바꿔 보세요. 끝나면 "띵" 소리와 알림이 오고, 오른쪽 **오늘** 목록에 한 줄이 생기고, 차트의 **오늘** 막대가 올라가요.
+5. 휴식 중에 **⏸ 일시정지**를 누르면 링 글자가 "일시정지", 버튼이 "▶ 계속"으로 바뀌어요. 멈춰 있는 동안은 시간이 안 줄어요.
+6. 기록 한 줄을 고르고 **Delete**로 지울 수 있어요.
+
+> 아래 그림은 모두 **실제로 실행해서 찍은 화면**이에요. (기록은 지난 7일치 예시 기록을 넣어 두고 찍었어요.) 빨간 번호는 표의 번호와 같아요.
+
 ## 메인 화면 (집중하는 중)
 
 ![뽀모도로 메인 화면](../../../images/22-pomodoro.png)
@@ -50,7 +61,6 @@
 | 13 | `weekChart` | WeekChartView (직접 만든 Control) | 최근 7일. 오늘만 진한 색 | [WeekChartView.cs:27](WeekChartView.cs#L27) |
 | 14 | `lblStatus` | ToolStripStatusLabel | 방금 일어난 일 | — |
 
-> 그림은 실제 캡처가 아니라 같은 모양으로 다시 그린 것이에요. 실행해서 직접 캡처해 바꿔 넣어도 좋아요.
 
 ## 휴식 중에 일시정지
 
@@ -58,21 +68,28 @@
 
 | 번호 | 무엇 | 설명 | 코드 |
 | --- | --- | --- | --- |
-| 1 | `lblMode` | 짧은 휴식 = 초록. 링 · 버튼 색도 같이 바뀌어요 | [PomodoroForm.cs:116](PomodoroForm.cs#L116) |
-| 2 | 링 작은 글자 | 멈춰 있으면 "일시정지", 한 번도 안 눌렀으면 "시작을 눌러요" | [PomodoroForm.cs:104](PomodoroForm.cs#L104) |
-| 3 | `btnStart` | 멈춘 뒤에는 "▶ 계속" | [PomodoroForm.cs:118](PomodoroForm.cs#L118) |
-| 4 | `lblCycle` | 집중 3번 끝 → ●●●○ | [PomodoroForm.cs:124](PomodoroForm.cs#L124) |
-| 5 | `lblToday` | 60분이 넘으면 "1시간 15분" | [PomodoroModels.cs:177](PomodoroModels.cs#L177) |
+| 1 | `lblMode` | 짧은 휴식 = 초록. 링 · 버튼 색도 같이 바뀌어요 (집중 빨강 · 짧은 휴식 초록 · 긴 휴식 파랑) | [PomodoroForm.cs:116](PomodoroForm.cs#L116) |
+| 2 | `ringView` | 남은 03:12. 작은 글자는 멈춰 있으면 "일시정지", 한 번도 안 눌렀으면 "시작을 눌러요", 돌아가면 모드 이름 | [PomodoroForm.cs:104](PomodoroForm.cs#L104) |
+| 3 | `btnStart` | 멈춘 뒤에는 "▶ 계속". 처음이면 "▶ 시작", 돌아가는 중이면 "⏸ 일시정지" | [PomodoroForm.cs:118](PomodoroForm.cs#L118) |
+| 4 | `lblCycle` | 집중 3번 끝 → ●●●○ 이번 묶음 3/4 | [PomodoroForm.cs:124](PomodoroForm.cs#L124) |
+| 5 | `lblNext` | 휴식 다음은 늘 집중. 집중 중이면 "다음: 짧은 휴식" 또는 (4번째면) "다음: 긴 휴식" | [PomodoroForm.cs:125](PomodoroForm.cs#L125) |
+| 6 | `lblToday` | 60분이 넘으면 "1시간 15분" | [PomodoroModels.cs:177](PomodoroModels.cs#L177) |
+
+멈춰 있는 동안 창 제목은 "22 뽀모도로 타이머"로 돌아가요. 남은 시간은 돌아갈 때만 제목에 보여요.
 
 ## 트레이 아이콘과 알림
 
-![트레이 아이콘, 우클릭 메뉴, 알림](../../../images/22-tray.png)
+![트레이 아이콘과 우클릭 메뉴](../../../images/22-tray.png)
 
-| 번호 | 이름 | 설명 | 코드 |
+왼쪽 세 개는 프로그램이 `MakeTrayIcon`으로 **실제로 만든 아이콘**을 4배로 키운 것이고, 오른쪽은 아이콘을 오른쪽 클릭했을 때 뜨는 **실제 메뉴**예요. (작업 표시줄 구석은 컴퓨터마다 모양이 달라서 아이콘과 메뉴만 따로 찍었어요.)
+
+| 무엇 | 이름 | 설명 | 코드 |
 | --- | --- | --- | --- |
-| 1 | `notifyIcon1` | 남은 분(15)을 그린 아이콘. 1분마다 새로 만들어요. 멈추면 회색. 마우스를 올리면 "집중 14:32 남음" | [PomodoroForm.cs:137](PomodoroForm.cs#L137) |
-| 2 | `cmsTray` | 우클릭 메뉴: 시작/일시정지 · 창 열기 · 끝내기. 아이콘을 두 번 눌러도 창이 열려요 | [PomodoroForm.Designer.cs:305](PomodoroForm.Designer.cs#L305) |
-| 3 | 풍선 알림 | 끝날 때 `ShowBalloonTip`. 윈도우 11에서는 오른쪽 아래 알림으로 보여요 | [PomodoroForm.cs:98](PomodoroForm.cs#L98) |
+| 빨간 15 | `notifyIcon1` | 집중 중, 15분 남음. 분이 바뀔 때만 새로 만들어요 | [PomodoroForm.cs:137](PomodoroForm.cs#L137) |
+| 초록 3 | `notifyIcon1` | 짧은 휴식 중, 3분 남음. 색은 모드 색과 같아요 | [PomodoroForm.cs:159](PomodoroForm.cs#L159) |
+| 회색 15 | `notifyIcon1` | 멈춰 있으면 회색. 마우스를 올리면 "집중 멈춤 (15:00)"처럼 보여요 | [PomodoroForm.cs:137](PomodoroForm.cs#L137) |
+| 메뉴 | `cmsTray` | 일시정지(멈춰 있으면 "▶ 시작") · 창 열기 · 끝내기. 아이콘을 두 번 눌러도 창이 열려요 | [PomodoroForm.Designer.cs:305](PomodoroForm.Designer.cs#L305) |
+| (그림 없음) | 풍선 알림 | 끝날 때 `ShowBalloonTip`. 윈도우 10 · 11에서는 오른쪽 아래 알림 창으로 보여요 | [PomodoroForm.cs:98](PomodoroForm.cs#L98) |
 
 **아이콘을 코드로 그리기** ([PomodoroForm.cs:159](PomodoroForm.cs#L159))
 
@@ -97,6 +114,7 @@
 | 7 | `chkTray` | CheckBox | 최소화하면 작업 표시줄 대신 트레이로 |
 | 8 | `btnDefault` | Button | 25 / 5 / 15 / 4로 되돌리기 ([PomodoroSettingsDialog.cs:23](PomodoroSettingsDialog.cs#L23)) |
 | 9 | `btnOk` | Button (`DialogResult = OK`) | 복사본에 값을 넣고 창 닫기 ([PomodoroSettingsDialog.cs:33](PomodoroSettingsDialog.cs#L33)) |
+| 10 | `btnCancel` | Button (`DialogResult = Cancel`) | 아무것도 안 바꾸고 닫기. Esc로도 닫혀요 |
 
 창을 열 때 설정을 **복사**해서(`Copy()` = `MemberwiseClone`) 그 복사본만 고쳐요. 취소하면 복사본을 버리니까 원래 설정은 그대로예요. 집중하는 중에 시간을 바꾸면 지금 것은 그대로 가고, 다음 것부터 새 시간이 돼요. ([PomodoroModels.cs:112](PomodoroModels.cs#L112))
 
@@ -136,6 +154,17 @@
 - 회색 원을 먼저 그리고, `DrawArc(펜, 사각형, -90, 360 × 진행)`으로 색 호를 그려요. 각도 0도는 3시 방향이라서 12시에서 시작하려면 -90도부터. ([RingView.cs:73](RingView.cs#L73))
 - 펜이 굵으면 선의 절반은 사각형 바깥으로 나가서, 굵기만큼 안쪽으로 줄여서 그려요.
 - 글꼴 크기를 링 크기에 맞춰 계산해서, 컨트롤 크기를 바꿔도 비율이 그대로예요.
+
+## 확인한 것
+
+이 README의 그림을 찍으면서 프로그램으로 아래 12가지를 확인했어요. (모두 통과)
+
+- 처음: 25:00, "▶ 시작", "시작을 눌러요"
+- 오늘 합계 "집중 1시간 15분 · 3번", 오늘 기록 3줄에 최근 것이 위
+- 엔진만 따로: 시작 10분 뒤 남은 15:00 → 멈춘 동안(3시간!) 그대로 15:00 → 끝나면 짧은 휴식, 묶음 1 → 집중 4번이면 긴 휴식
+- 돌아가는 중: 링 14:30, 창 제목 "14:30 집중 - 22 뽀모도로", 버튼 "⏸ 일시정지"
+- 휴식 일시정지: 03:12, "▶ 계속", ●●●○
+- 설정 창: 기본값 단추 → 25분, 집중은 1~90분만
 
 ## 직접 해 보기
 
