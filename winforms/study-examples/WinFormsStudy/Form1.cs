@@ -28,6 +28,7 @@ namespace WinFormsStudy
             ("20  ★ 미니 프로젝트 — 미니 그림판", () => new PaintForm()),
             ("21  ★ 미니 프로젝트 — 칸반 보드 (할 일 관리)", () => new KanbanForm()),
             ("22  ★ 미니 프로젝트 — 뽀모도로 타이머", () => new PomodoroForm()),
+            ("24  ★ 심화 프로젝트 — 카페 주문 시스템 (키오스크 + 주방 + 웹)", OpenCafe),
         ];
 
         public Form1()
@@ -47,6 +48,13 @@ namespace WinFormsStudy
                 button.Click += (_, _) => create().Show();   // 버튼마다 자기 예제 창 열기
                 flpExamples.Controls.Add(button);
             }
+        }
+
+        // 24번은 창 두 개: 주방을 오른쪽에 먼저 띄우고, 키오스크를 돌려준다 (서버는 따로 켜 둬야 해요)
+        static Form OpenCafe()
+        {
+            new CafeKitchenForm { StartPosition = FormStartPosition.Manual, Location = new Point(960, 60) }.Show();
+            return new CafeKioskForm { StartPosition = FormStartPosition.Manual, Location = new Point(40, 60) };
         }
     }
 }
