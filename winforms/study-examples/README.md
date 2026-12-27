@@ -2,7 +2,7 @@
 
 [← WinForms 노트로](../README.md)
 
-완성된 예제 10개, **미니 프로젝트 9개**, 서버 · DB · 웹까지 합친 **심화 프로젝트 2개**(24 · 25번)가 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
+완성된 예제 10개, **미니 프로젝트 9개**, 서버 · DB · 웹까지 합친 **심화 프로젝트 2개**(24 · 25번), 컨트롤을 40가지 넘게 쓰는 **UI 모음**(26번)이 들어 있어요. 실행해 보고, 디자이너에서 바꿔 보고, 코드를 고쳐 보면서 공부하는 용도예요.
 
 > Visual Studio가 없는 곳에서는 GitHub에서 바로 읽을 수 있게 해 뒀어요. 미니 프로젝트는 화면 사진에 **번호 이름표**가 붙어 있고, 표에서 번호 → 컨트롤 이름 → 코드 줄로 바로 따라갈 수 있어요.
 
@@ -27,7 +27,7 @@ WinFormsStudy/
 │  ├─ Ex01Hello.cs            ← 내가 쓰는 코드 (이벤트 처리)
 │  ├─ Ex01Hello.Designer.cs   ← 디자이너가 만든 코드 (컨트롤 배치)
 │  └─ ...
-└─ Projects/               미니 프로젝트 11~15, 19~22 (여러 기능을 섞은 작은 앱)
+└─ Projects/               미니 프로젝트 11~15, 19~22, 24~26 (여러 기능을 섞은 앱)
    ├─ 11_Kiosk/              폴더마다 README.md (이름표 붙은 화면 + 코드 줄 링크)
    ├─ 12_Library/
    ├─ 13_Explorer/
@@ -38,14 +38,17 @@ WinFormsStudy/
    ├─ 21_Kanban/
    ├─ 22_Pomodoro/
    ├─ 24_Cafe/               ★ 심화: 키오스크 · 주방 (서버에 연결)
-   └─ 25_Cinema/             ★ 심화: 영화관 좌석 예매 (서버에 연결)
+   ├─ 25_Cinema/             ★ 심화: 영화관 좌석 예매 (서버에 연결)
+   └─ 26_Hospital/           ★ UI 모음: 동네 병원 (서버 없이 바로 실행) + 컨트롤 사전
 cafe/                      24번의 서버(파이썬) · DB(MySQL) · 관리자 웹(React)
 cinema/                    25번의 서버(파이썬) · DB(MySQL)
 ```
 
 ## 공부 순서 추천
 
-01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14 → 15 → 19 → 20 → 21 → 22 → 심화 24 → 25
+01 → 02 → 03 → 04 (기본 컨트롤과 이벤트) → 05 (배치) → 06 · 07 (메뉴, 여러 창) → 08 (데이터 표) → 09 · 10 (타이머, 마우스) → 미니 프로젝트 11 → 12 → 13 → 14 → 15 → 19 → 20 → 21 → 22 → UI 모음 26 → 심화 24 → 25
+
+컨트롤이 궁금할 때는 아무 때나 **[컨트롤 사전](WinFormsStudy/Projects/26_Hospital/CONTROLS.md)**을 펼쳐 보세요.
 
 각 예제마다 **볼 것 → 디자이너에서 바꿔 볼 것 → 직접 해 보기** 순서로 해 보세요.
 
@@ -133,7 +136,7 @@ cinema/                    25번의 서버(파이썬) · DB(MySQL)
 
 ---
 
-## 미니 프로젝트 (11~15, 19~22) · 심화 프로젝트 (24 · 25)
+## 미니 프로젝트 (11~15, 19~22) · 심화 프로젝트 (24 · 25) · UI 모음 (26)
 
 예제 01~10에서 하나씩 본 기능을 섞어서 만든 작은 앱이에요. 폴더마다 README가 있어요.
 
@@ -150,6 +153,7 @@ cinema/                    25번의 서버(파이썬) · DB(MySQL)
 | [![뽀모도로](images/22-pomodoro.png)](WinFormsStudy/Projects/22_Pomodoro/README.md) | **[22 뽀모도로 타이머](WinFormsStudy/Projects/22_Pomodoro/README.md)**<br>집중 25분 → 휴식 5분 → … → 기록 · 최근 7일 차트 | Control을 물려받아 원형 링 · 막대 차트 직접 그리기, 끝나는 시각으로 정확한 타이머, 상태 기계, 숫자를 그린 트레이 아이콘(GetHicon + DestroyIcon), 알림 소리, 항상 위, ListView |
 | [![카페 주문 시스템](images/24-kiosk.png)](WinFormsStudy/Projects/24_Cafe/README.md) | **[24 카페 주문 시스템](WinFormsStudy/Projects/24_Cafe/README.md)** ★ 심화<br>키오스크 주문 → 주방에 실시간으로 뜸 → 완료하면 키오스크에 번호 → 관리자 웹에서 매출 · 재고<br>[서버 · DB · 웹 README](cafe/README.md) | HttpClient + JSON, async/await, 실시간 알림(SSE) 받기, 서버 오류 보여 주기, record · 파이썬 FastAPI 서버, MySQL 트랜잭션과 `FOR UPDATE`, React 관리자 웹 |
 | [![영화관 좌석 예매](images/25-main.png)](WinFormsStudy/Projects/25_Cinema/README.md) | **[25 영화관 좌석 예매](WinFormsStudy/Projects/25_Cinema/README.md)** ★ 심화<br>상영 고르기 → 좌석 누르기(5분 잡아 두기) → 다른 창에서 바로 회색 → 예매 → 예매표 인쇄<br>[서버 · DB README](cinema/README.md) | 좌석표 컨트롤 직접 그리기와 클릭 위치 계산, 키보드 조작, 남은 시간, 늦게 온 대답 버리기, PrintDocument · 좌석 하나 = DB 한 줄(PRIMARY KEY), 동시 예매 막기 |
+| [![동네 병원 프로그램](images/26-main.png)](WinFormsStudy/Projects/26_Hospital/README.md) | **[26 동네 병원 프로그램](WinFormsStudy/Projects/26_Hospital/README.md)** ★ UI 모음<br>접수 → 전광판과 음성으로 부르기 → 진료 기록 · 처방전 → 예약 → 통계<br>읽을거리: [컨트롤 사전](WinFormsStudy/Projects/26_Hospital/CONTROLS.md) · [UI를 만드는 생각법](WinFormsStudy/Projects/26_Hospital/GUIDE.md) | 컨트롤 40가지 넘게: MaskedTextBox, ErrorProvider, RichTextBox, TrackBar, DomainUpDown, PropertyGrid, PrintPreviewControl, 고칠 수 있는 DataGridView, ListView 묶기 · 정렬, ListBox 직접 그리기, 전체 화면, 윈도우 음성 |
 
 각 README는 이런 순서예요: **화면 사진(번호 이름표) → 번호별 컨트롤 표(이름 · 종류 · 하는 일 · 코드 줄 링크) → 기능 흐름 따라가기 → 직접 해 보기**
 

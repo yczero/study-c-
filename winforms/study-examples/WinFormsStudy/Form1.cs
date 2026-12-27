@@ -30,6 +30,7 @@ namespace WinFormsStudy
             ("22  ★ 미니 프로젝트 — 뽀모도로 타이머", () => new PomodoroForm()),
             ("24  ★ 심화 프로젝트 — 카페 주문 시스템 (키오스크 + 주방 + 웹)", OpenCafe),
             ("25  ★ 심화 프로젝트 — 영화관 좌석 예매 (창 두 개로 동시 예매)", OpenCinema),
+            ("26  ★ UI 모음 — 동네 병원 프로그램 (컨트롤 40가지 넘게)", () => new HospitalForm()),
         ];
 
         public Form1()
