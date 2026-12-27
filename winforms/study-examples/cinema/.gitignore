@@ -1,0 +1,4 @@
+config.json
+sql/setup_ready.sql
+python/.venv/
+python/__pycache__/

@@ -29,6 +29,7 @@ namespace WinFormsStudy
             ("21  ★ 미니 프로젝트 — 칸반 보드 (할 일 관리)", () => new KanbanForm()),
             ("22  ★ 미니 프로젝트 — 뽀모도로 타이머", () => new PomodoroForm()),
             ("24  ★ 심화 프로젝트 — 카페 주문 시스템 (키오스크 + 주방 + 웹)", OpenCafe),
+            ("25  ★ 심화 프로젝트 — 영화관 좌석 예매 (창 두 개로 동시 예매)", OpenCinema),
         ];
 
         public Form1()
@@ -55,6 +56,13 @@ namespace WinFormsStudy
         {
             new CafeKitchenForm { StartPosition = FormStartPosition.Manual, Location = new Point(960, 60) }.Show();
             return new CafeKioskForm { StartPosition = FormStartPosition.Manual, Location = new Point(40, 60) };
+        }
+
+        // 25번도 창 두 개: 한쪽에서 좌석을 누르면 다른 쪽이 회색으로 바뀌는 것을 보려고
+        static Form OpenCinema()
+        {
+            new CinemaForm { StartPosition = FormStartPosition.Manual, Location = new Point(960, 40) }.Show();
+            return new CinemaForm { StartPosition = FormStartPosition.Manual, Location = new Point(60, 40) };
         }
     }
 }
