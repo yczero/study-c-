@@ -6,9 +6,9 @@ C# 기초(1~2부)를 끝낸 뒤, 윈도우 화면 프로그램을 만드는 **Wi
 
 - 기준: **.NET 11 + Visual Studio Community** (무료)
 - WinForms 프로그램은 **Windows에서만** 실행된다.
-- 그림은 실제 화면을 단순하게 다시 그린 것이다. Visual Studio 버전과 테마에 따라 실제 화면은 조금 다를 수 있다.
+- 그림은 모두 직접 실행해서 찍은 화면이다. 빨간 번호는 그림 아래 표의 번호와 같다. (Visual Studio 2026, 어두운 테마)
 
-![Visual Studio 화면 구성](images/vs-screen.svg)
+![Visual Studio 화면 구성](images/vs-screen.png)
 
 ## 목차
 
@@ -21,7 +21,8 @@ C# 기초(1~2부)를 끝낸 뒤, 윈도우 화면 프로그램을 만드는 **Wi
 
 ## 실전 프로젝트
 
-- [WinForms 예제 모음 (WinFormsStudy)](study-examples/README.md): 디자이너로 여는 완성 예제 10개와 미니 프로젝트 11~15, 19~22. 예제마다 볼 것, 디자이너에서 바꿔 볼 것, 직접 해 보기
+- [WinForms 예제 모음 (WinFormsStudy)](study-examples/README.md): 디자이너로 여는 완성 예제 10개, 미니 프로젝트 11~15 · 19~22, 심화 프로젝트 24 · 25, UI 모음 26. 예제마다 볼 것, 디자이너에서 바꿔 볼 것, 직접 해 보기
+- [컨트롤 사전](study-examples/WinFormsStudy/Projects/26_Hospital/CONTROLS.md): 컨트롤마다 언제 쓰는지, 자주 쓰는 속성, 조심할 것
 
 ## 공부 순서 추천
 

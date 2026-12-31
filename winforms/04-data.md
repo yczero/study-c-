@@ -6,7 +6,15 @@
 
 ## 14장. 표 — DataGridView
 
-![DataGridView 구조](images/datagridview.svg)
+![DataGridView 구조](images/datagridview.png)
+
+| 번호 | 이름 | 관련 속성 |
+| --- | --- | --- |
+| 1 | 열 머리글 | `Columns[...].HeaderText` |
+| 2 | 선택된 행 | `SelectionMode = FullRowSelect` |
+| 3 | 셀 | `Rows[1].Cells[2].Value` |
+| 4 | 새 행 (`*`) | `AllowUserToAddRows` |
+| 5 | 행 머리글 (▶ = 현재 행) | `RowHeadersVisible` |
 
 엑셀처럼 행과 열로 데이터를 보여 주는 컨트롤이다. 업무용 화면에서 가장 많이 쓴다.
 
@@ -312,19 +320,7 @@ public partial class Form1 : Form
 
 ## 4부 미니 프로젝트: 주소록
 
-```
-┌ 주소록 ─────────────────────────────────────────── ✕ ┐
-│ 파일(F)                                               │
-│ 검색 [            ]                                   │
-│ ┌ 이름 ──────┬ 전화번호 ──────┬ 이메일 ───────────┐ │
-│ │ 김민수     │ 010-1234-5678  │ minsu@mail.com    │ │
-│ │ 이서연     │ 010-2222-3333  │ seoyeon@mail.com  │ │
-│ └────────────┴────────────────┴───────────────────┘ │
-│ 이름 [        ]  전화 [            ]  이메일 [       ] │
-│                         [추가] [수정] [삭제] [비우기] │
-│ 2명                                                   │
-└───────────────────────────────────────────────────────┘
-```
+![주소록](images/contacts.png)
 
 - [ ] `Contact` 클래스 + `BindingList<Contact>` + DataGridView 바인딩
 - [ ] 표에서 행을 고르면 아래 입력칸에 내용이 채워진다

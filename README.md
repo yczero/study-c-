@@ -1,45 +1,53 @@
-# C# 공부 정리 (기초부터 심화까지)
+# C# · WinForms 공부 저장소
 
-처음 프로그래밍을 배우는 대학교 1학년 수준을 기준으로, C#을 기초 문법부터 최신 기능까지 정리한 학습 노트이다. 각 장마다 개념 설명, 예제 코드, 연습문제가 있고, 각 부의 끝에는 배운 내용을 묶어 보는 미니 프로젝트가 있다.
+C# 문법부터 윈도우 프로그램(WinForms)까지, 공부하면서 정리한 노트와 직접 만든 프로그램을 모아 둔 곳이에요. 프로그램마다 **실행 화면**과 **코드 설명**이 있어서, Visual Studio가 없는 곳에서도 읽을 수 있어요.
 
-- 기준 버전: **C# 15 / .NET 11** (2026년 11월)
-- 예제는 최상위 문(top-level statements) 방식이다. `dotnet new console`로 만든 프로젝트의 `Program.cs`에 그대로 붙여 넣어 실행할 수 있다.
+| [동네 병원 프로그램](winforms/study-examples/WinFormsStudy/Projects/26_Hospital/README.md) | [영화관 좌석 예매](winforms/study-examples/WinFormsStudy/Projects/25_Cinema/README.md) |
+| --- | --- |
+| [![동네 병원 프로그램](winforms/study-examples/images/26-exam.png)](winforms/study-examples/WinFormsStudy/Projects/26_Hospital/README.md) | [![영화관 좌석 예매](winforms/study-examples/images/25-main.png)](winforms/study-examples/WinFormsStudy/Projects/25_Cinema/README.md) |
+| 컨트롤 40가지 넘게 쓴 UI 모음 | C# 화면 + 파이썬 서버 + MySQL |
 
-## 목차
+## 어디부터 볼까
 
-| 부 | 내용 | 장 |
-| --- | --- | --- |
-| [1부. 기초](01-basics.md) | C#과 .NET, 변수와 자료형, 연산자, 조건문과 반복문, 배열과 문자열, 메서드, 예외 처리 | 1~7장 |
-| [2부. 객체지향](02-oop.md) | 클래스와 객체, 캡슐화, 상속과 다형성, 인터페이스, 값/참조 타입, enum·record·튜플, static | 8~14장 |
-| [3부. 중급](03-intermediate.md) | 제네릭, 컬렉션, 델리게이트·람다·이벤트, LINQ, null 다루기, 패턴 매칭, 확장 메서드, 파일과 JSON | 15~22장 |
-| [4부. 심화](04-advanced.md) | 비동기, 멀티스레딩, 메모리 관리, Span, 리플렉션, 소스 생성기·AOT, unsafe, 의존성 주입 | 23~30장 |
-| [5부. 최신 기능 + 부록](05-latest-and-appendix.md) | C# 12~15 새 기능, 단위 테스트(xUnit), 실제 앱 맛보기 | 31~33장, 부록 |
+| 하고 싶은 것 | 여기로 |
+| --- | --- |
+| 만든 프로그램 구경하기 | [WinForms 예제 모음](winforms/study-examples/README.md) |
+| WinForms 처음부터 배우기 | [WinForms 노트](winforms/README.md) |
+| 컨트롤 하나 찾아보기 | [컨트롤 사전](winforms/study-examples/WinFormsStudy/Projects/26_Hospital/CONTROLS.md) |
+| C# 문법 찾아보기 | 아래 [C# 노트](#c-노트) |
+
+## 만든 프로그램
+
+전체 목록과 화면은 [예제 모음](winforms/study-examples/README.md)에 있어요.
+
+| 종류 | 프로그램 |
+| --- | --- |
+| 기본 예제 (01~10) | 인사하기, 계산기, 피자 주문, 날짜 · 숫자, 배치, 메모장, 여러 폼, 주소록, 스톱워치, 그림판 |
+| 미니 프로젝트 | [카페 키오스크](winforms/study-examples/WinFormsStudy/Projects/11_Kiosk/README.md) · [도서 대여](winforms/study-examples/WinFormsStudy/Projects/12_Library/README.md) · [파일 탐색기](winforms/study-examples/WinFormsStudy/Projects/13_Explorer/README.md) · [일정 관리](winforms/study-examples/WinFormsStudy/Projects/14_Planner/README.md) · [시험 문제](winforms/study-examples/WinFormsStudy/Projects/15_Quiz/README.md) · [지뢰찾기](winforms/study-examples/WinFormsStudy/Projects/19_Minesweeper/README.md) · [그림판](winforms/study-examples/WinFormsStudy/Projects/20_Paint/README.md) · [칸반 보드](winforms/study-examples/WinFormsStudy/Projects/21_Kanban/README.md) · [뽀모도로 타이머](winforms/study-examples/WinFormsStudy/Projects/22_Pomodoro/README.md) |
+| 심화 (서버 · DB 연결) | [카페 주문 시스템](winforms/study-examples/WinFormsStudy/Projects/24_Cafe/README.md) (React 관리자 웹도 있음) · [영화관 좌석 예매](winforms/study-examples/WinFormsStudy/Projects/25_Cinema/README.md) |
+| UI 모음 | [동네 병원 프로그램](winforms/study-examples/WinFormsStudy/Projects/26_Hospital/README.md) |
+
+**실행하는 법**: 저장소를 내려받아 `winforms/study-examples/WinFormsStudy.slnx`를 Visual Studio로 열고 **F5**를 누르면 돼요. 예제 메뉴가 뜨면 버튼을 골라요. 심화 두 개는 서버와 MySQL이 필요해서 각 README의 준비 순서를 먼저 봐야 해요.
 
 ## WinForms 노트
 
-C# 1~2부를 끝냈으면 윈도우 화면 프로그램 만들기로 넘어간다. 화면 그림, 컨트롤별 속성·이벤트 표, 미니 프로젝트를 같은 형식으로 정리했다.
+| 부 | 내용 |
+| --- | --- |
+| [1부. 시작하기](winforms/01-start.md) | Visual Studio 화면, 파일 구조, 폼과 이벤트 |
+| [2부. 기본 컨트롤](winforms/02-controls.md) | 글자 · 버튼 · 고르기 · 목록 · 숫자 · 날짜 · 그림 |
+| [3부. 화면 구성](winforms/03-layout.md) | Dock · Anchor, 배치 패널, 메뉴, 대화상자, 여러 폼 |
+| [4부. 데이터 다루기](winforms/04-data.md) | DataGridView, 데이터 바인딩, Timer와 async, JSON 저장 |
 
-- [WinForms 공부 정리](winforms/README.md): 시작하기, 기본 컨트롤, 화면 구성, 데이터 다루기 (1~17장)
-- [실전: 날씨 앱](winforms/weather-app/README.md): 직접 만든 WinForms 날씨 앱 코드와 해설
-- [실전: 가계부 대시보드](winforms/budget-app/README.md): DataGridView, 입력 컨트롤, 차트 직접 그리기
-- [WinForms 예제 모음](winforms/study-examples/README.md): Visual Studio 디자이너로 열어 공부하는 완성 예제 10개
+## C# 노트
 
-## 공부 순서 추천
+C# 15 / .NET 11 기준이에요. 예제 코드는 `dotnet new console`로 만든 프로젝트의 `Program.cs`에 붙여 넣으면 실행돼요.
 
-1. **1부 → 2부**는 순서대로, 건너뛰지 않고 본다. 모든 내용의 바탕이다.
-2. **3부**는 15~18장(제네릭, 컬렉션, 람다, LINQ)을 먼저 확실히 한다.
-3. **4부**는 23장(비동기)과 30장(의존성 주입)이 필수이고, 나머지는 개념만 잡아도 된다.
-4. **5부**는 교재·인터넷 자료와 문법이 다를 때 찾아보는 용도로 쓴다.
+| 부 | 내용 |
+| --- | --- |
+| [1부. 기초](01-basics.md) | 변수와 자료형, 조건문과 반복문, 배열과 문자열, 메서드, 예외 처리 |
+| [2부. 객체지향](02-oop.md) | 클래스, 상속과 다형성, 인터페이스, enum · record · 튜플 |
+| [3부. 중급](03-intermediate.md) | 제네릭, 컬렉션, 람다와 이벤트, LINQ, 파일과 JSON |
+| [4부. 심화](04-advanced.md) | 비동기, 멀티스레딩, 메모리 관리, 의존성 주입 |
+| [5부. 최신 기능 + 부록](05-latest-and-appendix.md) | C# 12~15 새 기능, 단위 테스트 |
 
-## 미니 프로젝트 체크리스트
-
-- [ ] 1부: 성적 관리기, 메뉴형 콘솔 프로그램
-- [ ] 2부: 도서관 대출 프로그램, 도형 그림판
-- [ ] 3부: 가계부 프로그램 (LINQ + JSON 저장)
-- [ ] 4부: 날씨 조회 콘솔 앱 (async/await + DI)
-- [ ] 부록: 지금까지 만든 코드에 xUnit 테스트 추가
-
-## 참고
-
-- [C# 공식 문서 (한국어)](https://learn.microsoft.com/ko-kr/dotnet/csharp/)
-- [What's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15)
+**처음이라면** C# 1~2부 → WinForms 1~2부 → 예제 01~10 → 미니 프로젝트 순서가 좋아요. C# 3~5부는 만들다가 막힐 때 찾아봐도 돼요.

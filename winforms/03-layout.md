@@ -6,9 +6,9 @@
 
 컨트롤을 그냥 놓으면 창을 키워도 컨트롤은 제자리에 그대로 있다. 오른쪽 아래가 휑하게 빈다. 창 크기를 따라가게 하는 속성이 `Dock`과 `Anchor`이다.
 
-![Dock과 Anchor](images/dock-anchor.svg)
-
 ### Dock — 가장자리에 붙이기
+
+![Dock](images/dock.png)
 
 | 값 | 동작 | 대표 용도 |
 | --- | --- | --- |
@@ -22,7 +22,9 @@
 
 ### Anchor — 어느 변을 따라갈지
 
-`Anchor`는 "창이 커질 때 이 컨트롤이 **어느 변과의 거리를 유지할지**"를 정한다.
+`Anchor`는 "창이 커질 때 이 컨트롤이 **어느 변과의 거리를 유지할지**"를 정한다. 아래는 같은 창을 늘리기 전과 늘린 뒤이다. 컨트롤에 적힌 글자가 그 컨트롤의 `Anchor` 값이다.
+
+![Anchor: 작은 창과 늘린 창](images/anchor.png)
 
 | 값 | 창이 커지면 |
 | --- | --- |
@@ -99,7 +101,14 @@ foreach (var tag in new[] { "C#", "WinForms", "SQL" })
 
 ## 12장. 메뉴와 상태 표시줄 — MenuStrip, ToolStrip, StatusStrip, ContextMenuStrip
 
-![메뉴, 상태 표시줄, 메시지 상자](images/menu-dialog.svg)
+![메뉴와 상태 표시줄](images/menu-status.png)
+
+| 번호 | 이름 | 볼 것 |
+| --- | --- | --- |
+| 1 | MenuStrip | 창 맨 위의 메뉴 줄 |
+| 2 | ToolStripMenuItem | 펼친 메뉴의 항목. 오른쪽 글자는 `ShortcutKeys` |
+| 3 | TextBox | `Multiline = true`, `Dock = Fill` |
+| 4 | StatusStrip | 안의 글자는 `ToolStripStatusLabel` |
 
 도구 상자의 **메뉴 및 도구 모음** 묶음에 있다. 폼에 놓으면 폼 아래쪽 회색 칸(구성 요소 트레이)에 아이콘이 생기고, 폼 위에서 바로 글자를 쳐서 항목을 만든다.
 
@@ -142,6 +151,10 @@ private void txtMemo_TextChanged(object sender, EventArgs e)
 ## 13장. 대화상자와 여러 폼
 
 ### MessageBox — 알림과 질문
+
+![메시지 상자](images/messagebox.png)
+
+`YesNoCancel` 버튼과 `Question` 아이콘을 쓴 상자이다. 아래 코드의 네 번째 것과 같다.
 
 ```csharp
 MessageBox.Show("저장했다.");                                         // 글자만
@@ -240,7 +253,7 @@ private void btnEdit_Click(object sender, EventArgs e)
 
 ## 3부 미니 프로젝트: 메모장
 
-그림의 메모장을 그대로 만든다.
+12장 그림의 메모장을 그대로 만든다.
 
 - [ ] 여러 줄 TextBox가 창을 꽉 채운다. (`Dock = Fill`, `ScrollBars = Vertical`)
 - [ ] 메뉴 `파일`: 새로 만들기(Ctrl+N), 열기(Ctrl+O), 저장(Ctrl+S), 다른 이름으로 저장, 끝내기

@@ -12,7 +12,18 @@
 
 나머지는 속성 창에서 하나 클릭하면 맨 아래에 설명이 나오니, 필요할 때 찾아본다.
 
-![기본 컨트롤](images/controls-basic.svg)
+![기본 컨트롤](images/controls-basic.png)
+
+| 번호 | 컨트롤 | 먼저 볼 속성 · 이벤트 |
+| --- | --- | --- |
+| 1 | Label | `Text`, `AutoSize` |
+| 2 | TextBox | `Text`, `TextChanged` |
+| 3 | Button | `Text`, `Click` |
+| 4 | TextBox (안내 글자) | `PlaceholderText` |
+| 5 | TextBox (비밀번호) | `UseSystemPasswordChar` |
+| 6 | TextBox (여러 줄) | `Multiline`, `ScrollBars` |
+| 7 | CheckBox | `Checked`, `CheckedChanged` |
+| 8 | GroupBox 안의 RadioButton | `Checked`. 같은 묶음에서 하나만 |
 
 ## 5장. 글자 보여주고 입력받기 — Label, TextBox, Button
 
@@ -146,7 +157,18 @@ string delivery = selected?.Text ?? "선택 안 함";
 
 ## 7장. 목록에서 고르기 — ComboBox, ListBox
 
-![목록·숫자·날짜·그림 컨트롤](images/controls-select.svg)
+![목록·숫자·날짜·그림 컨트롤](images/controls-select.png)
+
+| 번호 | 컨트롤 | 먼저 볼 속성 |
+| --- | --- | --- |
+| 1 | ComboBox (닫힘) | `SelectedItem`, `DropDownStyle` |
+| 2 | ComboBox (펼침) | `Items`, `SelectedIndex` |
+| 3 | ListBox | `Items`, `SelectedIndex`, `SelectionMode` |
+| 4 | NumericUpDown | `Value`, `Minimum`, `Maximum` |
+| 5 | DateTimePicker | `Value`, `Format`, `CustomFormat` |
+| 6 | PictureBox | `Image`, `SizeMode` |
+| 7 | Panel | 컨트롤을 묶는 상자 (제목 없음) |
+| 8 | GroupBox | 컨트롤을 묶는 상자 (제목 있음) |
 
 ### ComboBox — 펼쳐서 하나 고르기
 
@@ -305,16 +327,7 @@ pnlAdvanced.Visible = !pnlAdvanced.Visible; // 고급 설정 구역 펼치기/�
 
 ## 2부 미니 프로젝트: 할 일 목록
 
-```
-┌ 할 일 ───────────────────────────────── ✕ ┐
-│ [ 할 일 입력...           ] [중요도 ▼] [추가] │
-│ ┌──────────────────────────────────────┐   │
-│ │ [높음] 과제 제출                      │   │
-│ │ [보통] 우유 사기                      │   │
-│ └──────────────────────────────────────┘   │
-│ 2개 남음               [선택 삭제] [모두 삭제] │
-└────────────────────────────────────────────┘
-```
+![할 일 목록](images/todo.png)
 
 - [ ] 할 일을 쓰고 중요도(ComboBox: 높음/보통/낮음)를 고른 뒤 `추가`(또는 Enter)를 누르면 목록에 `[높음] 과제 제출` 형식으로 들어간다.
 - [ ] 빈 글자는 추가되지 않는다. 추가 후 입력칸은 비워지고 커서가 다시 들어간다.
